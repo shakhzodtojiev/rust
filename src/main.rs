@@ -1,6 +1,6 @@
-//! Oddiy boshlang'ich Rust dasturi.
+//! A simple starter Rust program.
 
-/// Ism bo'yicha salomlashish matnini qaytaradi.
+/// Returns a greeting for the given name (in Uzbek).
 fn greet(name: &str) -> String {
     if name.trim().is_empty() {
         "Salom, dunyo!".to_string()
@@ -10,7 +10,7 @@ fn greet(name: &str) -> String {
 }
 
 fn main() {
-    // Birinchi argument ism sifatida olinadi: `cargo run -- Shakhzod`
+    // The first argument is used as the name: `cargo run -- Shakhzod`
     let name = std::env::args().nth(1).unwrap_or_default();
     println!("{}", greet(&name));
 }

@@ -1,127 +1,127 @@
-# Fayl nomlash qoidalari va best practice'lar
+# File naming rules and best practices
 
-Bu hujjat repodagi fayl va papkalarni qanday nomlashni tushuntiradi: Markdown hujjatlari, maxsus fayllar va Rust kodi uchun.
+This document explains how to name files and folders in this repo: Markdown documents, special files and Rust code.
 
-## Qisqacha
+## Summary
 
-| Nima | Uslub | Misol |
+| What | Style | Example |
 |---|---|---|
-| Markdown hujjatlar (`docs/`) | kebab-case (chiziqcha) | `rust-uzbek-resources.md` |
-| Papkalar | kebab-case, kichik harf | `docs/`, `getting-started/` |
-| Maxsus fayllar (repo ildizida) | KATTA HARF | `README.md`, `LICENSE` |
-| Rust kod fayllari | snake_case (pastki chiziq) | `src/file_reader.rs` |
-| Cargo paket (crate) nomi | kebab-case yoki snake_case (qat'iy qoida yo'q) | `rust-starter` |
-| Rasmlar va boshqa fayllar | kebab-case | `ownership-diagram.png` |
+| Markdown documents (`docs/`) | kebab-case (hyphens) | `rust-uzbek-resources.md` |
+| Folders | kebab-case, lowercase | `docs/`, `getting-started/` |
+| Special files (repo root) | UPPERCASE | `README.md`, `LICENSE` |
+| Rust source files | snake_case (underscores) | `src/file_reader.rs` |
+| Cargo package (crate) name | kebab-case or snake_case (no fixed rule) | `rust-starter` |
+| Images and other files | kebab-case | `ownership-diagram.png` |
 
-## 1. Markdown fayllar: nega chiziqcha (-)?
+## 1. Markdown files: why hyphens (-)?
 
-**Qoida:** hujjat fayllari kichik harflarda, so'zlar chiziqcha bilan ajratiladi.
+**Rule:** document files are lowercase, with words separated by hyphens.
 
 ```
 docs/rust-uzbek-resources.md     ✅
 docs/file-naming.md              ✅
-docs/rust_uzbek_resources.md     ❌ pastki chiziq
+docs/rust_uzbek_resources.md     ❌ underscores
 docs/RustUzbekResources.md       ❌ CamelCase
-docs/rust uzbek resources.md     ❌ bo'sh joy
+docs/rust uzbek resources.md     ❌ spaces
 ```
 
-Sabablari:
+Reasons:
 
-1. **URL'da o'qilishi oson.** Fayl GitHub'da `.../docs/rust-uzbek-resources.md` manzilida ochiladi. Chiziqcha so'zlarni aniq ajratadi.
-2. **Havolada yo'qolmaydi.** Havola tagiga chizilganda pastki chiziq (`_`) chiziq ichida ko'rinmay qoladi, chiziqcha esa ko'rinadi.
-3. **Qidiruv tizimlari shunday tushunadi.** Google'ning hujjat yozish qo'llanmasiga ko'ra, qidiruv tizimlari chiziqchani so'zlar orasidagi bo'sh joy deb tushunadi, pastki chiziqni esa odatda tanimaydi.
-4. **Markdown bilan to'qnashmaydi.** Markdown'da `_matn_` qiya (kursiv) yozuvni bildiradi. Fayl nomi matnda yozilganda pastki chiziq ba'zan formatni buzadi.
-5. **Ko'pchilik shunday qiladi.** Masalan, Google hujjatlari va Rust kitobi (`ch03-02-data-types.html`) fayllarida kebab-case ishlatiladi.
+1. **Easy to read in a URL.** On GitHub the file opens at `.../docs/rust-uzbek-resources.md`. Hyphens separate the words clearly.
+2. **They don't disappear in links.** When a link is underlined, an underscore (`_`) hides inside the underline, while a hyphen stays visible.
+3. **Search engines understand them.** According to Google's developer documentation style guide, search engines read hyphens as spaces between words, but usually don't recognize underscores.
+4. **No clash with Markdown.** In Markdown, `_text_` means italics. When a file name is written in running text, underscores can sometimes break the formatting.
+5. **It's what most projects do.** For example, Google's docs and the Rust book (`ch03-02-data-types.html`) use kebab-case file names.
 
-## 2. Umumiy qoidalar
+## 2. General rules
 
-- **Faqat kichik harf.** macOS va Windows `Readme.md` bilan `readme.md` ni bir fayl deb biladi, Linux esa ikki xil fayl deb biladi. Kichik harf bunday xatolarning oldini oladi.
-- **Faqat lotin harflari, raqamlar, `-` va `.`.** O'zbekcha `o'`, `g'` belgilari, bo'sh joy va boshqa belgilardan qoching: ular URL'da `%27`, `%20` ga aylanadi.
-  - `o'rganish-rejasi.md` ❌ → `organish-rejasi.md` yoki `learning-plan.md` ✅
-- **Qisqa va ma'noli.** Nomdan fayl nima haqida ekanini tushunish kerak: `notes.md` emas, `ownership-notes.md`.
-- **Kengaytma doim `.md`.** `.markdown` ham ishlaydi, lekin `.md` umumqabul qilingan.
-- **Ketma-ketlik muhim bo'lsa, raqam bilan boshlang.** Ikki xonali raqam ishlating, shunda tartib buzilmaydi:
+- **Lowercase only.** macOS and Windows treat `Readme.md` and `readme.md` as the same file by default, while Linux treats them as two different files. Lowercase avoids these mistakes.
+- **Only ASCII letters, digits, `-` and `.`.** Avoid spaces, accented letters and the apostrophes used in Uzbek (`o'`, `g'`): they turn into `%20`, `%27` and similar codes in URLs.
+  - `o'rganish-rejasi.md` ❌ → `learning-plan.md` ✅
+- **Short and meaningful.** The name should say what the file is about: `ownership-notes.md`, not `notes.md`.
+- **Always use the `.md` extension.** `.markdown` also works, but `.md` is the common choice.
+- **Prefix with numbers when order matters.** Use two digits so the order stays correct:
 
 ```
 docs/
-├── 01-ornatish.md
-├── 02-birinchi-dastur.md
-├── 03-ozgaruvchilar.md
+├── 01-installation.md
+├── 02-first-program.md
+├── 03-variables.md
 └── 10-ownership.md
 ```
 
-- **Sanali yozuvlar uchun ISO formati:** `2026-12-13-rust-boshladim.md` (yil-oy-kun). Bunday nomlar o'z-o'zidan to'g'ri tartiblanadi.
-- **Bir repoda bitta uslub.** Qaysi uslubni tanlasangiz ham, hamma joyda bir xil bo'lsin.
+- **Use ISO dates for dated entries:** `2026-12-13-started-rust.md` (year-month-day). Names like this sort themselves in the right order.
+- **One style per repo.** Whatever style you choose, use it everywhere.
 
-## 3. Maxsus fayllar: KATTA HARF
+## 3. Special files: UPPERCASE
 
-Repo ildizidagi standart fayllar katta harf bilan yoziladi. GitHub ularni avtomatik taniydi va alohida ko'rsatadi.
+Standard files in the repo root are written in capital letters. GitHub recognizes them automatically and shows them separately.
 
-| Fayl | Vazifasi |
+| File | Purpose |
 |---|---|
-| `README.md` | Loyiha haqida asosiy ma'lumot, birinchi ko'rinadigan sahifa |
-| `LICENSE` | Litsenziya (kengaytmasiz yoki `LICENSE.md`) |
-| `CHANGELOG.md` | Versiyalardagi o'zgarishlar ro'yxati |
-| `CONTRIBUTING.md` | Loyihaga qanday hissa qo'shish |
-| `CODE_OF_CONDUCT.md` | Hamjamiyat xulq-atvor qoidalari |
-| `SECURITY.md` | Xavfsizlik muammosini qanday xabar qilish |
+| `README.md` | Main information about the project, the first page people see |
+| `LICENSE` | The license (with no extension, or `LICENSE.md`) |
+| `CHANGELOG.md` | List of changes in each version |
+| `CONTRIBUTING.md` | How to contribute to the project |
+| `CODE_OF_CONDUCT.md` | Community rules of behavior |
+| `SECURITY.md` | How to report a security problem |
 
-Bu fayllarda pastki chiziq (`CODE_OF_CONDUCT.md`) odatiy hol, chunki bu umumqabul qilingan nom.
+Underscores in these files (`CODE_OF_CONDUCT.md`) are normal, because these are the established names.
 
-## 4. Rust fayllari: snake_case
+## 4. Rust files: snake_case
 
-Rust'da qoida boshqacha. Kod fayllari **pastki chiziq** bilan nomlanadi, chunki fayl nomi modul nomiga aylanadi, Rust modul nomlarida esa chiziqcha bo'lishi mumkin emas.
+Rust has a different rule. Source files are named with **underscores**, because a file name becomes a module name, and Rust module names can't contain hyphens.
 
 ```
 src/
 ├── main.rs
 ├── lib.rs
 ├── file_reader.rs     ✅  mod file_reader;
-└── file-reader.rs     ❌  bunday modul yozib bo'lmaydi
+└── file-reader.rs     ❌  can't be declared as a module
 ```
 
-Rust'ning boshqa nomlash qoidalari (RFC 430):
+Rust's other naming conventions (RFC 430):
 
-| Nima | Uslub | Misol |
+| What | Style | Example |
 |---|---|---|
-| Modul, funksiya, o'zgaruvchi | snake_case | `read_file`, `user_name` |
-| Struct, enum, trait | UpperCamelCase | `FileReader`, `Color` |
-| Konstanta, static | SCREAMING_SNAKE_CASE | `MAX_SIZE` |
-| Crate nomi (`Cargo.toml`) | kebab-case yoki snake_case | `rust-starter` |
+| Modules, functions, variables | snake_case | `read_file`, `user_name` |
+| Structs, enums, traits | UpperCamelCase | `FileReader`, `Color` |
+| Constants, statics | SCREAMING_SNAKE_CASE | `MAX_SIZE` |
+| Crate name (`Cargo.toml`) | kebab-case or snake_case | `rust-starter` |
 
-Crate nomlari uchun Rust qo'llanmasida qat'iy qoida yo'q, ikkalasi ham ishlatiladi. Crate nomidagi chiziqcha kodda avtomatik pastki chiziqqa aylanadi: `rust-starter` → `use rust_starter;`.
+The Rust API Guidelines set no fixed rule for crate names, and both styles are used. A hyphen in a crate name becomes an underscore in code automatically: `rust-starter` → `use rust_starter;`.
 
-Crate nomiga `-rs` yoki `-rust` qo'shmang: qo'llanma aytganidek, har bir crate baribir Rust'da yozilgan.
+Don't add `-rs` or `-rust` to a crate name: as the guidelines put it, every crate is already Rust.
 
-`cargo fmt` kod formatini, `cargo clippy` esa nomlash xatolarini ham tekshiradi.
+`cargo fmt` checks code formatting, and `cargo clippy` also catches naming mistakes.
 
-## 5. Markdown yozish bo'yicha best practice'lar
+## 5. Markdown writing best practices
 
-- **Bitta `#` sarlavha.** Har bir faylda bitta asosiy sarlavha bo'lsin, qolganlari `##`, `###`.
-- **Sarlavhalar tartibi.** `##` dan keyin to'g'ridan-to'g'ri `####` ga o'tmang.
-- **Kod bloklarida til nomi.** ` ```rust `, ` ```bash ` yozing, shunda kod rangli ko'rinadi.
-- **Nisbiy havolalar.** Repo ichidagi fayllarga `[Manbalar](rust-uzbek-resources.md)` ko'rinishida havola bering, to'liq URL bilan emas. Shunda havola boshqa branch va fork'larda ham ishlaydi.
-- **Bo'sh qator.** Sarlavha, ro'yxat va kod blokidan oldin va keyin bitta bo'sh qator qoldiring.
-- **Uzun qatorlar.** Har bir gapni yangi qatordan yozish `git diff` ni o'qishni osonlashtiradi.
-- **Rasmlar alohida papkada.** `docs/images/` yoki `docs/assets/`, nomlari kebab-case.
-- **Tekshiruvchi vosita.** `markdownlint` kabi vositalar Markdown yozuvidagi xatolarni topadi.
+- **One `#` heading.** Each file has one main heading; the rest are `##`, `###`.
+- **Heading order.** Don't jump from `##` straight to `####`.
+- **Language names on code blocks.** Write ` ```rust `, ` ```bash ` so the code is syntax-highlighted.
+- **Relative links.** Link to files inside the repo like `[Resources](rust-uzbek-resources.md)`, not with a full URL. That way the link also works on other branches and forks.
+- **Blank lines.** Leave one blank line before and after headings, lists and code blocks.
+- **Long lines.** Starting each sentence on a new line makes `git diff` easier to read.
+- **Images in their own folder.** `docs/images/` or `docs/assets/`, with kebab-case names.
+- **A linter.** Tools such as `markdownlint` find mistakes in Markdown.
 
-## 6. Shu repodagi tuzilma
+## 6. Layout of this repo
 
 ```
 rust/
-├── README.md                     # loyiha haqida
-├── Cargo.toml                    # paket sozlamalari
+├── README.md                     # about the project
+├── Cargo.toml                    # package settings
 ├── Cargo.lock
 ├── .gitignore
 ├── src/
-│   └── main.rs                   # Rust kodi (snake_case)
+│   └── main.rs                   # Rust code (snake_case)
 └── docs/
-    ├── file-naming.md            # shu hujjat (kebab-case)
-    └── rust-uzbek-resources.md   # o'zbekcha o'quv manbalari
+    ├── file-naming.md            # this document (kebab-case)
+    └── rust-uzbek-resources.md   # Rust learning resources in Uzbek
 ```
 
-## Manbalar
+## Sources
 
-- Google developer hujjatlari uslubi, fayl nomlari: https://developers.google.com/style/filenames
-- Rust nomlash qoidalari (API Guidelines): https://rust-lang.github.io/api-guidelines/naming.html
+- Google developer documentation style guide, file names: https://developers.google.com/style/filenames
+- Rust naming conventions (API Guidelines): https://rust-lang.github.io/api-guidelines/naming.html

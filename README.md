@@ -1,21 +1,22 @@
 # rust
 
-Rust o'rganish va tajribalar uchun boshlang'ich loyiha.
+A starter project for learning and experimenting with Rust.
 
-## Ishga tushirish
+## Running
 
 ```bash
 cargo run                 # Salom, dunyo!
 cargo run -- Shakhzod     # Salom, Shakhzod!
-cargo test                # testlar
+cargo test                # run the tests
 ```
 
-## Talablar
+The program prints its greeting in Uzbek ("Salom" means "Hello").
 
-Rust o'rnatilgan bo'lishi kerak: https://rustup.rs
+## Requirements
 
-## O'quv manbalari
+Rust must be installed: https://rustup.rs
 
-Rust'ni o'zbek tilida o'rganish uchun manbalar: [docs/rust-uzbek-resources.md](docs/rust-uzbek-resources.md)
+## Documentation
 
-Fayl nomlash qoidalari: [docs/file-naming.md](docs/file-naming.md)
+- Rust learning resources in Uzbek: [docs/rust-uzbek-resources.md](docs/rust-uzbek-resources.md)
+- File naming rules and best practices: [docs/file-naming.md](docs/file-naming.md)

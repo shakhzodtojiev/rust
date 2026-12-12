@@ -1,40 +1,40 @@
-# Rust o'zbek tilida: o'quv manbalari
+# Rust in Uzbek: learning resources
 
-Rust dasturlash tilini o'zbek tilida o'rganish uchun topilgan manbalar (2026-yil dekabr holatiga).
+Resources for learning the Rust programming language in Uzbek, as of December 2026.
 
-## Qayerdan boshlash kerak
+## Where to start
 
-"Rust dasturlash tili" kitobining o'zbekcha tarjimasidan boshlash eng qulay. Kitob 20 bob va ilovalardan iborat, lotin yozuvida. Ba'zi texnik atamalar (ownership, struct, trait, lifetime) inglizcha qoldirilgan.
+The easiest starting point is the Uzbek translation of *The Rust Programming Language* book. It has all 20 chapters plus the appendices, written in Uzbek Latin script. Some technical terms (ownership, struct, trait, lifetime) are kept in English.
 
-- Kitob: https://doc.rust-lang.uz/book/
-- Mundarija: https://doc.rust-lang.uz/book/toc.html
+- Book: https://doc.rust-lang.uz/book/
+- Table of contents: https://doc.rust-lang.uz/book/toc.html
 
-## Hamjamiyat
+## Community
 
-- **Rust O'zbekiston** — Rust dasturlash tiliga qaratilgan o'zbek hamjamiyati: https://rust-lang.uz
-- Hamjamiyat **Floss O'zbekiston** tarkibida ishlaydi: https://floss.uz/work/rust-uzbekistan
-- Floss O'zbekiston Telegram: https://t.me/flossuzc
-- Floss O'zbekiston GitHub: https://github.com/floss-uz
+- **Rust O'zbekiston** is the Uzbek community focused on Rust: https://rust-lang.uz
+- The community is part of **Floss O'zbekiston**: https://floss.uz/work/rust-uzbekistan
+- Floss O'zbekiston on Telegram: https://t.me/flossuzc
+- Floss O'zbekiston on GitHub: https://github.com/floss-uz
 
-## GitHub'dagi loyihalar
+## Projects on GitHub
 
-- `rust-lang-uz/book` — kitob tarjimasining manba kodi: https://github.com/rust-lang-uz/book
-- `rust-lang-uz/telegram` — hamjamiyat uchun Rust'da yozilgan Telegram bot: https://github.com/rust-lang-uz/telegram
-- `mirrrjr/rust-book-uz` — kitobning yana bir norasmiy tarjimasi: https://github.com/mirrrjr/rust-book-uz
+- `rust-lang-uz/book`: source of the book translation. https://github.com/rust-lang-uz/book
+- `rust-lang-uz/telegram`: a Telegram bot written in Rust for the community. https://github.com/rust-lang-uz/telegram
+- `mirrrjr/rust-book-uz`: another, unofficial translation of the book. https://github.com/mirrrjr/rust-book-uz
 
-## Maqolalar
+## Articles (in Uzbek)
 
-- **Rust — UzbekDevs Wiki** (boshlovchilar uchun): tilning tarixi, ownership va borrow checker, qayerlarda ishlatilishi. https://uzbekdevs.uz/wiki/rust
-- **Rust bilan tizim dasturlash** (murakkabroq): xotira xavfsizligi, ownership, unsafe kod. C++ ko'rsatkichlarini bilish talab qilinadi. https://hamirturush.uz/2024-12-29-rust-tizim-dasturlash/
+- **Rust — UzbekDevs Wiki** (for beginners): the language's history, ownership and the borrow checker, and where Rust is used. https://uzbekdevs.uz/wiki/rust
+- **Rust bilan tizim dasturlash** ("Systems programming with Rust", more advanced): memory safety, ownership, unsafe code. Assumes you know C++ pointers. https://hamirturush.uz/2024-12-29-rust-tizim-dasturlash/
 
-## Topilmaganlar
+## Not found
 
-- O'zbek tilidagi Rust video kursi topilmadi.
-- Hamjamiyatning alohida Telegram guruhi aniq topilmadi.
+- No Rust video course in Uzbek turned up.
+- No separate Telegram group for the Rust community could be confirmed, only its bot.
 
-## O'rganish rejasi (taklif)
+## Suggested learning plan
 
-1. Kitobning 1–3-boblari: o'rnatish, birinchi dastur, asosiy tushunchalar.
-2. 4-bob (ownership) — Rust'ning eng muhim qismi, shoshilmasdan o'qing.
-3. 5–9-boblar: struct, enum, modullar, to'plamlar, xatolar.
-4. Har bobdan keyin shu repoda kichik misol yozing va `cargo test` bilan tekshiring.
+1. Chapters 1–3 of the book: installation, your first program, common concepts.
+2. Chapter 4 (ownership) is the most important part of Rust. Take your time with it.
+3. Chapters 5–9: structs, enums, modules, collections, error handling.
+4. After each chapter, write a small example in this repo and check it with `cargo test`.
