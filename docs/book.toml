@@ -1,0 +1,26 @@
+# Settings of the book's website. To preview it on your computer: mdbook serve docs --open
+
+[book]
+title = "Rust dasturlash tili"
+description = "The Rust Programming Language kitobining to'liq o'zbekcha tarjimasi"
+authors = ["Steve Klabnik", "Carol Nichols", "Chris Krycho"]
+language = "uz"
+src = "rust-book-uz"
+
+[build]
+# By default mdBook renames README.html to index.html, and the pages' links to it would break.
+use-default-preprocessors = false
+
+[rust]
+edition = "2024"
+
+[output.html]
+site-url = "/rust/"
+git-repository-url = "https://github.com/shakhzodtojiev/rust"
+edit-url-template = "https://github.com/shakhzodtojiev/rust/edit/main/docs/{path}"
+additional-js = ["theme/uz.js"]
+# Keep ' as it is typed. With curly quotes the search can't find words like o'zgaruvchi.
+smart-punctuation = false
+
+[output.html.search]
+use-boolean-and = true

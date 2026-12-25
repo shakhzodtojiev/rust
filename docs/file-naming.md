@@ -116,15 +116,21 @@ rust/
 ├── Cargo.toml                    # package settings
 ├── Cargo.lock
 ├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── book.yml              # publishes the book as a website
 ├── src/
 │   └── main.rs                   # Rust code (snake_case)
 ├── examples/
 │   ├── 03_variables.rs           # one example per book chapter (number + snake_case)
 │   └── ...
 └── docs/
+    ├── book.toml                 # settings of the book's website (mdBook)
     ├── file-naming.md            # this document (kebab-case)
     ├── rust-book-uz/             # The Rust Programming Language in Uzbek (same file names as the original)
-    └── rust-uzbek-resources.md   # Rust learning resources in Uzbek
+    ├── rust-uzbek-resources.md   # Rust learning resources in Uzbek
+    └── theme/
+        └── uz.js                 # Uzbek labels and search for the website
 ```
 
 ## Sources
