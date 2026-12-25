@@ -39,13 +39,13 @@ Rust must be installed: https://rustup.rs
 
 ## Documentation
 
-- *The Rust Programming Language* in Uzbek, all 21 chapters and the appendices: [docs/rust-book-uz](docs/rust-book-uz/README.md)
+- *The Rust Programming Language* in Uzbek, all 21 chapters and the appendices: read it on the [website](https://shakhzodtojiev.github.io/rust/) or in [docs/rust-book-uz](docs/rust-book-uz/README.md)
 - Rust learning resources in Uzbek: [docs/rust-uzbek-resources.md](docs/rust-uzbek-resources.md)
 - File naming rules and best practices: [docs/file-naming.md](docs/file-naming.md)
 
 ## The book as a website
 
-[mdBook](https://github.com/rust-lang/mdBook) turns the book into a website with a search box, a dark theme and a button that runs the examples that work on their own. The settings are in [docs/book.toml](docs/book.toml). Every push to `main` that changes `docs/` [builds and publishes it again](.github/workflows/book.yml).
+The book is online at https://shakhzodtojiev.github.io/rust/. [mdBook](https://github.com/rust-lang/mdBook) builds the website, with a search box, a dark theme and a button that runs the examples that work on their own. The settings are in [docs/book.toml](docs/book.toml). Every push to `main` that changes `docs/` [builds and publishes it again](.github/workflows/book.yml).
 
 To see the website on your own computer:
 

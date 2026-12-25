@@ -2,6 +2,7 @@
 
 *The Rust Programming Language* kitobining to'liq, norasmiy o'zbekcha tarjimasi. Kitob Rustni noldan o'rgatadi: o'rnatishdan boshlab ko'p threadli veb-server yozishgacha.
 
+- **Sayt:** [shakhzodtojiev.github.io/rust](https://shakhzodtojiev.github.io/rust/). Unda qidiruv bor, ▶ tugmasi chiqqan misollarni esa sahifaning o'zida ishga tushirish mumkin.
 - **Asl kitob:** inglizcha matn [rust-lang/book](https://github.com/rust-lang/book) repozitoriysining [`0dc9b6b`](https://github.com/rust-lang/book/tree/0dc9b6b273e51160f839868c1b8287a4e4221cec) commitidan (2026-yil 3-dekabr) olingan. Uning veb-versiyasi: [doc.rust-lang.org/book](https://doc.rust-lang.org/book/).
 - **Mualliflar:** Steve Klabnik, Carol Nichols va Chris Krycho, Rust hamjamiyati hissalari bilan.
 - **Kod misollari** asl kitobdagidek qoldirilgan, faqat ulardagi izohlar o'zbekchaga o'girilgan. Dastur chiqaradigan matnlar va kompilyator xabarlari inglizcha, chunki ularni o'z kompyuteringizda ham shu ko'rinishda ko'rasiz.
