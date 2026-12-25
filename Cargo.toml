@@ -4,3 +4,24 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+
+# `cargo test` runs the tests inside an example only if it is listed here.
+[[example]]
+name = "03_variables"
+test = true
+
+[[example]]
+name = "04_ownership"
+test = true
+
+[[example]]
+name = "05_structs"
+test = true
+
+[[example]]
+name = "06_enums"
+test = true
+
+[[example]]
+name = "09_error_handling"
+test = true

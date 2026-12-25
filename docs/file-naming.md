@@ -80,6 +80,8 @@ src/
 └── file-reader.rs     ❌  can't be declared as a module
 ```
 
+Files in `examples/` are separate programs, not modules, so their names can start with a number: `04_ownership.rs` goes with chapter 4 of the Rust book.
+
 Rust's other naming conventions (RFC 430):
 
 | What | Style | Example |
@@ -116,6 +118,9 @@ rust/
 ├── .gitignore
 ├── src/
 │   └── main.rs                   # Rust code (snake_case)
+├── examples/
+│   ├── 03_variables.rs           # one example per book chapter (number + snake_case)
+│   └── ...
 └── docs/
     ├── file-naming.md            # this document (kebab-case)
     └── rust-uzbek-resources.md   # Rust learning resources in Uzbek

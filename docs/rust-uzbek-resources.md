@@ -37,4 +37,4 @@ The easiest starting point is the Uzbek translation of *The Rust Programming Lan
 1. Chapters 1–3 of the book: installation, your first program, common concepts.
 2. Chapter 4 (ownership) is the most important part of Rust. Take your time with it.
 3. Chapters 5–9: structs, enums, modules, collections, error handling.
-4. After each chapter, write a small example in this repo and check it with `cargo test`.
+4. After each chapter, write a small example in `examples/` and check it with `cargo test`. The [README](../README.md#examples) shows how to add one.
