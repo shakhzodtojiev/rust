@@ -4,7 +4,9 @@ Resources for learning the Rust programming language in Uzbek, as of December 20
 
 ## Where to start
 
-The easiest starting point is the Uzbek translation of *The Rust Programming Language* book. It has all 20 chapters plus the appendices, written in Uzbek Latin script. Some technical terms (ownership, struct, trait, lifetime) are kept in English.
+The easiest starting point is *The Rust Programming Language* in Uzbek, which is part of this repo: [rust-book-uz](rust-book-uz/README.md). It has all 21 chapters plus the appendices, written in Uzbek Latin script and translated from the English version of December 2026. Some technical terms (ownership, struct, trait, lifetime) are kept in English, and the front page of the book explains them.
+
+There is also an older translation by the Uzbek Rust community. It has 20 chapters plus the appendices:
 
 - Book: https://doc.rust-lang.uz/book/
 - Table of contents: https://doc.rust-lang.uz/book/toc.html

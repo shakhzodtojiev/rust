@@ -14,7 +14,7 @@ The program prints its greeting in Uzbek ("Salom" means "Hello").
 
 ## Examples
 
-Each file in `examples/` goes with one chapter of the [Rust book in Uzbek](docs/rust-uzbek-resources.md). The number in the file name is the chapter number.
+Each file in `examples/` goes with one chapter of the [Rust book in Uzbek](docs/rust-book-uz/README.md). The number in the file name is the chapter number.
 
 | File | Topics |
 |---|---|
@@ -39,5 +39,6 @@ Rust must be installed: https://rustup.rs
 
 ## Documentation
 
+- *The Rust Programming Language* in Uzbek, all 21 chapters and the appendices: [docs/rust-book-uz](docs/rust-book-uz/README.md)
 - Rust learning resources in Uzbek: [docs/rust-uzbek-resources.md](docs/rust-uzbek-resources.md)
 - File naming rules and best practices: [docs/file-naming.md](docs/file-naming.md)

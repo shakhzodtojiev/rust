@@ -123,6 +123,7 @@ rust/
 │   └── ...
 └── docs/
     ├── file-naming.md            # this document (kebab-case)
+    ├── rust-book-uz/             # The Rust Programming Language in Uzbek (same file names as the original)
     └── rust-uzbek-resources.md   # Rust learning resources in Uzbek
 ```
 
