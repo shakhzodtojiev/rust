@@ -165,9 +165,9 @@ Lifetime annotatsiyalarining sintaksisi biroz g'ayrioddiy: lifetime parametrlari
 Bir nechta misol: lifetime parametri yo'q `i32` ga reference, `'a` nomli lifetime parametri bor `i32` ga reference va lifetimei ham `'a` bo'lgan `i32` ga o'zgaruvchan reference:
 
 ```rust
-&i32        // a reference
-&'a i32     // a reference with an explicit lifetime
-&'a mut i32 // a mutable reference with an explicit lifetime
+&i32        // reference
+&'a i32     // lifetimei ochiq ko'rsatilgan reference
+&'a mut i32 // lifetimei ochiq ko'rsatilgan o'zgaruvchan reference
 ```
 
 Bitta lifetime annotatsiyasining o'zi unchalik ma'no bermaydi, chunki annotatsiyalar Rustga bir nechta referencening generic lifetime parametrlari bir-biriga qanday bog'langanini aytish uchun mo'ljallangan. `longest` funksiyasi misolida lifetime annotatsiyalari bir-biriga qanday bog'lanishini ko'rib chiqamiz.

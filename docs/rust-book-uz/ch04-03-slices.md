@@ -14,7 +14,7 @@ Slicelar hal qiladigan muammoni tushunish uchun bu funksiyaning signaturasini sl
 fn first_word(s: &String) -> ?
 ```
 
-`first_word` funksiyasida `&String` turidagi parametr bor. Bizga ownership kerak emas, shuning uchun bu maqul. (Idiomatik Rustda funksiyalar zarur bo'lmasa, argumentlarining ownershipini olmaydi, buning sabablari davom etgan sari oydinlashadi.) Lekin nimani qaytarishimiz kerak? Bizda stringning *bir qismi* haqida gapirish usuli yo'q. Ammo so'z oxirining bo'sh joy bilan bildirilgan indeksini qaytarishimiz mumkin. 4-7-listingda ko'rsatilganidek, shuni sinab ko'ramiz.
+`first_word` funksiyasida `&String` turidagi parametr bor. Bizga ownership kerak emas, shuning uchun bu maqul. (Rustda qabul qilingan uslubga ko'ra, funksiyalar zarur bo'lmasa, argumentlarining ownershipini olmaydi, buning sabablari davom etgan sari oydinlashadi.) Lekin nimani qaytarishimiz kerak? Bizda stringning *bir qismi* haqida gapirish usuli yo'q. Ammo so'z oxirining bo'sh joy bilan bildirilgan indeksini qaytarishimiz mumkin. 4-7-listingda ko'rsatilganidek, shuni sinab ko'ramiz.
 
 **Fayl nomi: src/main.rs**
 
@@ -69,12 +69,12 @@ Endi stringdagi birinchi so'z oxirining indeksini topish usulimiz bor, lekin bir
 fn main() {
     let mut s = String::from("hello world");
 
-    let word = first_word(&s); // word will get the value 5
+    let word = first_word(&s); // word 5 qiymatini oladi
 
-    s.clear(); // this empties the String, making it equal to ""
+    s.clear(); // bu Stringni bo'shatadi, u "" ga teng bo'lib qoladi
 
-    // word still has the value 5 here, but s no longer has any content that we
-    // could meaningfully use with the value 5, so word is now totally invalid!
+    // word bu yerda hali ham 5 qiymatiga ega, lekin s da 5 qiymatini ma'noli
+    // ishlatish mumkin bo'lgan matn qolmagan, demak, word endi butunlay yaroqsiz!
 }
 ```
 
@@ -109,7 +109,7 @@ Yaxshiyamki, Rustda bu muammoning yechimi bor: string slicelar.
 
 4-7-rasm buni diagrammada ko'rsatadi.
 
-![Uch jadval: s ning stackdagi ma'lumotini ifodalaydigan jadval heapdagi “hello world” string ma'lumoti jadvalining 0-indeksidagi baytga ko'rsatadi. Uchinchi jadval world sliceining stackdagi ma'lumotini ifodalaydi, uning uzunligi 5 va u heapdagi ma'lumot jadvalining 6-baytiga ko'rsatadi.](img/trpl04-07.svg)
+<img src="img/trpl04-07.svg" width="50%" alt="Uch jadval: s ning stackdagi ma'lumotini ifodalaydigan jadval heapdagi “hello world” string ma'lumoti jadvalining 0-indeksidagi baytga ko'rsatadi. Uchinchi jadval world sliceining stackdagi ma'lumotini ifodalaydi, uning uzunligi 5 va u heapdagi ma'lumot jadvalining 6-baytiga ko'rsatadi.">
 
 *4-7-rasm: `String` ning bir qismiga ishora qiladigan string slice*
 
@@ -186,7 +186,7 @@ fn main() {
 
     let word = first_word(&s);
 
-    s.clear(); // error!
+    s.clear(); // xato!
 
     println!("the first word is: {word}");
 }
@@ -203,7 +203,7 @@ error[E0502]: cannot borrow `s` as mutable because it is also borrowed as immuta
 16 |     let word = first_word(&s);
    |                           -- immutable borrow occurs here
 17 |
-18 |     s.clear(); // error!
+18 |     s.clear(); // xato!
    |     ^^^^^^^^^ mutable borrow occurs here
 19 |
 20 |     println!("the first word is: {word}");
@@ -253,22 +253,22 @@ Funksiyani `String` ga reference o'rniga string slice oladigan qilib aniqlash he
 fn main() {
     let my_string = String::from("hello world");
 
-    // `first_word` works on slices of `String`s, whether partial or whole.
+    // `first_word` qisman yoki to'liq `String` slicelari bilan ishlaydi.
     let word = first_word(&my_string[0..6]);
     let word = first_word(&my_string[..]);
-    // `first_word` also works on references to `String`s, which are equivalent
-    // to whole slices of `String`s.
+    // `first_word` funksiyasi `String` ga referencelar bilan ham ishlaydi, ular
+    // to'liq `String` slicelariga teng kuchli.
     let word = first_word(&my_string);
 
     let my_string_literal = "hello world";
 
-    // `first_word` works on slices of string literals, whether partial or
-    // whole.
+    // `first_word` string literallarning qisman yoki to'liq slicelari bilan
+    // ishlaydi.
     let word = first_word(&my_string_literal[0..6]);
     let word = first_word(&my_string_literal[..]);
 
-    // Because string literals *are* string slices already,
-    // this works too, without the slice syntax!
+    // String literallarning o'zi allaqachon string slice bo'lgani uchun
+    // bu slice sintaksisisiz ham ishlaydi!
     let word = first_word(my_string_literal);
 }
 ```

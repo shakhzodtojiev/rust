@@ -27,10 +27,10 @@ mod front_of_house {
 }
 
 pub fn eat_at_restaurant() {
-    // Absolute path
+    // Mutlaq yo'l
     crate::front_of_house::hosting::add_to_waitlist();
 
-    // Relative path
+    // Nisbiy yo'l
     front_of_house::hosting::add_to_waitlist();
 }
 ```
@@ -230,14 +230,14 @@ mod back_of_house {
 }
 
 pub fn eat_at_restaurant() {
-    // Order a breakfast in the summer with Rye toast.
+    // Yozda javdar (Rye) noni bilan nonushta buyurtma qilamiz.
     let mut meal = back_of_house::Breakfast::summer("Rye");
-    // Change our mind about what bread we'd like.
+    // Qaysi nonni xohlashimiz haqidagi fikrimizni o'zgartiramiz.
     meal.toast = String::from("Wheat");
     println!("I'd like {} toast please", meal.toast);
 
-    // The next line won't compile if we uncomment it; we're not allowed
-    // to see or modify the seasonal fruit that comes with the meal.
+    // Keyingi qatorni izohdan chiqarsak, u kompilyatsiya bo'lmaydi; ovqat bilan
+    // keladigan mavsumiy mevani ko'rish yoki o'zgartirishga ruxsatimiz yo'q.
     // meal.seasonal_fruit = String::from("blueberries");
 }
 ```

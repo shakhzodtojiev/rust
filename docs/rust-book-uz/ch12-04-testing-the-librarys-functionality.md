@@ -109,7 +109,7 @@ Rustda stringlarni qatorma-qator aylanib chiqish uchun foydali metod bor, u qula
 ```rust
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
-        // do something with line
+        // line bilan biror ish qilamiz
     }
 }
 ```
@@ -130,7 +130,7 @@ Keyin joriy qatorda qidiruv stringimiz bor-yo'qligini tekshiramiz. Yaxshiyamki, 
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
         if line.contains(query) {
-            // do something with line
+            // line bilan biror ish qilamiz
         }
     }
 }

@@ -186,8 +186,8 @@ Boshqa har qanday `struct` kabi, vector ham 8-10-listingda izohlarda ko'rsatilga
     {
         let v = vec![1, 2, 3, 4];
 
-        // do stuff with v
-    } // <- v goes out of scope and is freed here
+        // v bilan biror ish qilamiz
+    } // <- v shu yerda scopedan chiqadi va xotirasi bo'shatiladi
 ```
 
 *8-10-listing: Vector va uning elementlari qayerda drop qilinishini ko'rsatish*

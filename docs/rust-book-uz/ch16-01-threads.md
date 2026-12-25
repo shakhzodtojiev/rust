@@ -233,7 +233,7 @@ fn main() {
         println!("Here's a vector: {v:?}");
     });
 
-    drop(v); // oh no!
+    drop(v); // voy!
 
     handle.join().unwrap();
 }
@@ -288,7 +288,7 @@ error[E0382]: use of moved value: `v`
  7 |         println!("Here's a vector: {v:?}");
    |                                     - variable moved due to use in closure
 ...
-10 |     drop(v); // oh no!
+10 |     drop(v); // voy!
    |          ^ value used here after move
    |
 help: consider cloning the value before moving it into the closure

@@ -116,20 +116,20 @@ Rust hamma son turlari uchun kutilgan asosiy matematik amallarni qo'llab-quvvatl
 
 ```rust
 fn main() {
-    // addition
+    // qo'shish
     let sum = 5 + 10;
 
-    // subtraction
+    // ayirish
     let difference = 95.5 - 4.3;
 
-    // multiplication
+    // ko'paytirish
     let product = 4 * 30;
 
-    // division
+    // bo'lish
     let quotient = 56.7 / 32.2;
-    let truncated = -5 / 3; // Results in -1
+    let truncated = -5 / 3; // Natijasi -1
 
-    // remainder
+    // qoldiq
     let remainder = 43 % 5;
 }
 ```
@@ -146,7 +146,7 @@ Aksariyat boshqa dasturlash tillaridagi kabi, Rustda ham mantiqiy turning ikkita
 fn main() {
     let t = true;
 
-    let f: bool = false; // with explicit type annotation
+    let f: bool = false; // turi ochiq ko'rsatilgan
 }
 ```
 
@@ -161,7 +161,7 @@ Rustning `char` turi tilning eng sodda harfli turi. `char` qiymatlarini e'lon qi
 ```rust
 fn main() {
     let c = 'z';
-    let z: char = 'ℤ'; // with explicit type annotation
+    let z: char = 'ℤ'; // turi ochiq ko'rsatilgan
     let heart_eyed_cat = '😻';
 }
 ```

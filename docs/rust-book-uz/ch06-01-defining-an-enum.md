@@ -157,7 +157,7 @@ Enumlar va structlar orasida yana bir o'xshashlik bor: `impl` yordamida structla
 ```rust
     impl Message {
         fn call(&self) {
-            // method body would be defined here
+            // metod tanasi shu yerda aniqlanadi
         }
     }
 

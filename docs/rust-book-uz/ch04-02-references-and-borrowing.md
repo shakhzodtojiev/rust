@@ -43,10 +43,10 @@ Bu yerdagi funksiya chaqiruviga yaqinroqdan qaraymiz:
 Xuddi shuningdek, funksiya signaturasi `s` parametrining turi reference ekanini bildirish uchun `&` dan foydalanadi. Tushuntiruvchi izohlar qo'shamiz:
 
 ```rust
-fn calculate_length(s: &String) -> usize { // s is a reference to a String
+fn calculate_length(s: &String) -> usize { // s Stringga reference
     s.len()
-} // Here, s goes out of scope. But because s does not have ownership of what
-  // it refers to, the String is not dropped.
+} // Bu yerda s scopedan chiqadi. Lekin s o'zi ishora qiladigan qiymatning
+  // egasi bo'lmagani uchun String drop qilinmaydi.
 ```
 
 `s` o'zgaruvchisi yaroqli bo'lgan scope har qanday funksiya parametrining scopei bilan bir xil, lekin `s` ishlatilmay qolganda reference ko'rsatayotgan qiymat drop qilinmaydi, chunki `s` da ownership yo'q. Funksiyalarda parametr sifatida haqiqiy qiymatlar o'rniga referencelar bo'lsa, ownershipni qaytarish uchun qiymatlarni qaytarishimiz shart emas, chunki ownership bizda umuman bo'lmagan.
@@ -167,7 +167,7 @@ Har doimgidek, jingalak qavslar bilan yangi scope yaratib, bir nechta o'zgaruvch
 
     {
         let r1 = &mut s;
-    } // r1 goes out of scope here, so we can make a new reference with no problems.
+    } // r1 shu yerda scopedan chiqadi, demak, bemalol yangi reference yarata olamiz.
 
     let r2 = &mut s;
 ```
@@ -179,9 +179,9 @@ Rust o'zgaruvchan va o'zgarmas referencelarni birga ishlatish uchun ham shunga o
 ```rust
     let mut s = String::from("hello");
 
-    let r1 = &s; // no problem
-    let r2 = &s; // no problem
-    let r3 = &mut s; // BIG PROBLEM
+    let r1 = &s; // muammo yo'q
+    let r2 = &s; // muammo yo'q
+    let r3 = &mut s; // KATTA MUAMMO
 
     println!("{r1}, {r2}, and {r3}");
 ```
@@ -194,10 +194,10 @@ $ cargo run
 error[E0502]: cannot borrow `s` as mutable because it is also borrowed as immutable
  --> src/main.rs:6:14
   |
-4 |     let r1 = &s; // no problem
+4 |     let r1 = &s; // muammo yo'q
   |              -- immutable borrow occurs here
-5 |     let r2 = &s; // no problem
-6 |     let r3 = &mut s; // BIG PROBLEM
+5 |     let r2 = &s; // muammo yo'q
+6 |     let r3 = &mut s; // KATTA MUAMMO
   |              ^^^^^^ mutable borrow occurs here
 7 |
 8 |     println!("{r1}, {r2}, and {r3}");
@@ -216,12 +216,12 @@ E'tibor bering, referencening scopei u paydo bo'lgan joydan boshlanib, u oxirgi 
 ```rust
     let mut s = String::from("hello");
 
-    let r1 = &s; // no problem
-    let r2 = &s; // no problem
+    let r1 = &s; // muammo yo'q
+    let r2 = &s; // muammo yo'q
     println!("{r1} and {r2}");
-    // Variables r1 and r2 will not be used after this point.
+    // r1 va r2 o'zgaruvchilari shu joydan keyin ishlatilmaydi.
 
-    let r3 = &mut s; // no problem
+    let r3 = &mut s; // muammo yo'q
     println!("{r3}");
 ```
 
@@ -293,13 +293,13 @@ for it to be borrowed from
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
 ```rust
-fn dangle() -> &String { // dangle returns a reference to a String
+fn dangle() -> &String { // dangle Stringga reference qaytaradi
 
-    let s = String::from("hello"); // s is a new String
+    let s = String::from("hello"); // s yangi String
 
-    &s // we return a reference to the String, s
-} // Here, s goes out of scope and is dropped, so its memory goes away.
-  // Danger!
+    &s // String bo'lgan s ga reference qaytaramiz
+} // Bu yerda s scopedan chiqadi va drop qilinadi, demak, uning xotirasi yo'qoladi.
+  // Xavfli!
 ```
 
 `s` `dangle` ichida yaratilgani uchun `dangle` kodi tugaganda `s` bo'shatiladi. Lekin biz unga reference qaytarishga urindik. Demak, bu reference yaroqsiz `String` ga ko'rsatib qoladi. Bu yaxshi emas! Rust bunga yo'l qo'ymaydi.

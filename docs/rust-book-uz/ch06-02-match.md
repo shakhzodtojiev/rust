@@ -61,7 +61,7 @@ Match tarmoqlarining yana bir foydali xususiyati shuki, ular qiymatning patterng
 Misol tariqasida, enum variantlarimizdan birini ichida ma'lumot saqlaydigan qilib o'zgartiramiz. 1999-yildan 2008-yilgacha AQSH bir tomonida 50 ta shtatning har biri uchun alohida dizayn bo'lgan 25 sentlik tangalar (quarter) zarb qilgan. Boshqa tangalarga shtat dizayni berilmagan, shuning uchun bu qo'shimcha qiymat faqat 25 sentliklarda bor. Bu ma'lumotni `enum` imizga qo'shish uchun `Quarter` variantini ichida `UsState` qiymati saqlanadigan qilib o'zgartiramiz, bu 6-4-listingda qilingan.
 
 ```rust
-#[derive(Debug)] // so we can inspect the state in a minute
+#[derive(Debug)] // shtatni birozdan keyin ko'ra olishimiz uchun
 enum UsState {
     Alabama,
     Alaska,

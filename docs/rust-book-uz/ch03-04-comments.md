@@ -5,15 +5,15 @@ Hamma dasturchilar kodini tushunarli qilishga intiladi, lekin ba'zan qo'shimcha 
 Oddiy izohga misol:
 
 ```rust
-// hello, world
+// salom, dunyo
 ```
 
 Rustda izohning odatiy uslubi ikkita qiya chiziq bilan boshlanadi va qator oxirigacha davom etadi. Bir qatordan uzun izohlarda har bir qatorga `//` qo'yish kerak bo'ladi, mana bunday:
 
 ```rust
-// So we're doing something complicated here, long enough that we need
-// multiple lines of comments to do it! Whew! Hopefully, this comment will
-// explain what's going on.
+// Bu yerda murakkab ish qilyapmiz, u shunchalik uzunki, uni tushuntirish
+// uchun bir necha qatorli izoh kerak! Uf! Umid qilamizki, bu izoh nima
+// bo'layotganini tushuntirib beradi.
 ```
 
 Izohlarni kod turgan qatorlarning oxiriga ham qo'yish mumkin:
@@ -22,7 +22,7 @@ Izohlarni kod turgan qatorlarning oxiriga ham qo'yish mumkin:
 
 ```rust
 fn main() {
-    let lucky_number = 7; // I'm feeling lucky today
+    let lucky_number = 7; // Bugun omadim chopyapti
 }
 ```
 
@@ -32,7 +32,7 @@ Lekin ularni ko'pincha mana bu ko'rinishda uchratasiz: izoh o'zi tushuntirayotga
 
 ```rust
 fn main() {
-    // I'm feeling lucky today
+    // Bugun omadim chopyapti
     let lucky_number = 7;
 }
 ```

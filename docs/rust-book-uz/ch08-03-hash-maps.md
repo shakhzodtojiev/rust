@@ -81,8 +81,8 @@ Blue: 10
 
     let mut map = HashMap::new();
     map.insert(field_name, field_value);
-    // field_name and field_value are invalid at this point, try using them and
-    // see what compiler error you get!
+    // field_name va field_value bu yerda endi yaroqsiz, ulardan foydalanib ko'ring
+    // va kompilyator qanday xato berishini ko'ring!
 ```
 
 *8-22-listing: Kalitlar va qiymatlar qo'shilgandan keyin ularning egasi hash map bo'lishini ko'rsatish*

@@ -48,7 +48,7 @@ pub trait Iterator {
 
     fn next(&mut self) -> Option<Self::Item>;
 
-    // methods with default implementations elided
+    // standart implementatsiyali metodlar tushirib qoldirilgan
 }
 ```
 

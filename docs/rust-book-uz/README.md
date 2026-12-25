@@ -5,6 +5,8 @@
 - **Asl kitob:** inglizcha matn [rust-lang/book](https://github.com/rust-lang/book) repozitoriysining [`0dc9b6b`](https://github.com/rust-lang/book/tree/0dc9b6b273e51160f839868c1b8287a4e4221cec) commitidan (2026-yil 3-dekabr) olingan. Uning veb-versiyasi: [doc.rust-lang.org/book](https://doc.rust-lang.org/book/).
 - **Mualliflar:** Steve Klabnik, Carol Nichols va Chris Krycho, Rust hamjamiyati hissalari bilan.
 - **Kod misollari** asl kitobdagidek qoldirilgan, faqat ulardagi izohlar o'zbekchaga o'girilgan. Dastur chiqaradigan matnlar va kompilyator xabarlari inglizcha, chunki ularni o'z kompyuteringizda ham shu ko'rinishda ko'rasiz.
+- **Rasmlar** asl kitobdan olingan, ulardagi yozuvlar inglizcha. Har bir rasmning o'zbekcha tavsifi bor.
+- **Tuzatilgan joy:** 20-bobning [“Makrolar”](ch20-05-macros.md) bo'limida asl matn `vec!` makrosi patternini tushuntirayotib, adashib 20-29-listingni ko'rsatadi. Tarjimada to'g'ri raqam, 20-35-listing yozilgan.
 - **Atamalar:** ownership, trait, closure kabi atamalar inglizcha qoldirilgan, ularning qisqacha ma'nosi [Atamalar](#atamalar) bo'limida.
 - **Litsenziya:** asl kitob kabi, [MIT](LICENSE-MIT) yoki [Apache 2.0](LICENSE-APACHE) litsenziyasi, xohlaganingizni tanlaysiz. Asl matn huquqi: “Copyright (c) 2010 The Rust Project Developers”.
 
@@ -92,35 +94,35 @@
   - [17.1. Futurelar va async sintaksisi](ch17-01-futures-and-syntax.md)
   - [17.2. Concurrencyni async bilan qo'llash](ch17-02-concurrency-with-async.md)
   - [17.3. Boshqaruvni runtimega berish](ch17-03-more-futures.md)
-  - 17.4. Streamlar: ketma-ket keladigan futurelar *(tarjima qilinmoqda)*
-  - 17.5. Async traitlariga yaqinroqdan nazar *(tarjima qilinmoqda)*
-  - 17.6. Hammasini birlashtiramiz: futurelar, tasklar va threadlar *(tarjima qilinmoqda)*
-- 18-bob. Obyektga yo'naltirilgan dasturlash imkoniyatlari *(tarjima qilinmoqda)*
-  - 18.1. Obyektga yo'naltirilgan tillarning xususiyatlari *(tarjima qilinmoqda)*
-  - 18.2. Umumiy xatti-harakatni trait objectlar bilan abstraksiyalash *(tarjima qilinmoqda)*
-  - 18.3. Obyektga yo'naltirilgan dizayn patternini yozish *(tarjima qilinmoqda)*
-- 19-bob. Patternlar va matching *(tarjima qilinmoqda)*
-  - 19.1. Pattern ishlatish mumkin bo'lgan barcha joylar *(tarjima qilinmoqda)*
-  - 19.2. Refutability: pattern mos kelmay qolishi mumkinmi *(tarjima qilinmoqda)*
-  - 19.3. Pattern sintaksisi *(tarjima qilinmoqda)*
-- 20-bob. Ilg'or imkoniyatlar *(tarjima qilinmoqda)*
-  - 20.1. Unsafe Rust *(tarjima qilinmoqda)*
-  - 20.2. Traitlarning ilg'or imkoniyatlari *(tarjima qilinmoqda)*
-  - 20.3. Turlarning ilg'or imkoniyatlari *(tarjima qilinmoqda)*
-  - 20.4. Funksiya va closurelarning ilg'or imkoniyatlari *(tarjima qilinmoqda)*
-  - 20.5. Makrolar *(tarjima qilinmoqda)*
-- 21-bob. Yakuniy loyiha: ko'p threadli veb-server yaratish *(tarjima qilinmoqda)*
-  - 21.1. Bitta threadli veb-server yaratish *(tarjima qilinmoqda)*
-  - 21.2. Bitta threadli serverdan ko'p threadli serverga *(tarjima qilinmoqda)*
-  - 21.3. Ohista to'xtatish (graceful shutdown) va tozalash *(tarjima qilinmoqda)*
-- Ilovalar *(tarjima qilinmoqda)*
-  - A ilova: kalit so'zlar *(tarjima qilinmoqda)*
-  - B ilova: operatorlar va belgilar *(tarjima qilinmoqda)*
-  - C ilova: derive qilinadigan traitlar *(tarjima qilinmoqda)*
-  - D ilova: foydali dasturlash vositalari *(tarjima qilinmoqda)*
-  - E ilova: editionlar *(tarjima qilinmoqda)*
-  - F ilova: kitobning tarjimalari *(tarjima qilinmoqda)*
-  - G ilova: Rust qanday yaratiladi va “nightly Rust” *(tarjima qilinmoqda)*
+  - [17.4. Streamlar: ketma-ket keladigan futurelar](ch17-04-streams.md)
+  - [17.5. Async traitlariga yaqinroqdan nazar](ch17-05-traits-for-async.md)
+  - [17.6. Hammasini birlashtiramiz: futurelar, tasklar va threadlar](ch17-06-futures-tasks-threads.md)
+- [18-bob. Obyektga yo'naltirilgan dasturlash imkoniyatlari](ch18-00-oop.md)
+  - [18.1. Obyektga yo'naltirilgan tillarning xususiyatlari](ch18-01-what-is-oo.md)
+  - [18.2. Umumiy xatti-harakatni trait objectlar bilan abstraksiyalash](ch18-02-trait-objects.md)
+  - [18.3. Obyektga yo'naltirilgan dizayn patternini yozish](ch18-03-oo-design-patterns.md)
+- [19-bob. Patternlar va matching](ch19-00-patterns.md)
+  - [19.1. Pattern ishlatish mumkin bo'lgan barcha joylar](ch19-01-all-the-places-for-patterns.md)
+  - [19.2. Refutability: pattern mos kelmay qolishi mumkinmi](ch19-02-refutability.md)
+  - [19.3. Pattern sintaksisi](ch19-03-pattern-syntax.md)
+- [20-bob. Ilg'or imkoniyatlar](ch20-00-advanced-features.md)
+  - [20.1. Unsafe Rust](ch20-01-unsafe-rust.md)
+  - [20.2. Traitlarning ilg'or imkoniyatlari](ch20-02-advanced-traits.md)
+  - [20.3. Turlarning ilg'or imkoniyatlari](ch20-03-advanced-types.md)
+  - [20.4. Funksiya va closurelarning ilg'or imkoniyatlari](ch20-04-advanced-functions-and-closures.md)
+  - [20.5. Makrolar](ch20-05-macros.md)
+- [21-bob. Yakuniy loyiha: ko'p threadli veb-server yaratish](ch21-00-final-project-a-web-server.md)
+  - [21.1. Bitta threadli veb-server yaratish](ch21-01-single-threaded.md)
+  - [21.2. Bitta threadli serverdan ko'p threadli serverga](ch21-02-multithreaded.md)
+  - [21.3. Ohista to'xtatish (graceful shutdown) va tozalash](ch21-03-graceful-shutdown-and-cleanup.md)
+- [Ilovalar](appendix-00.md)
+  - [A ilova: kalit so'zlar](appendix-01-keywords.md)
+  - [B ilova: operatorlar va belgilar](appendix-02-operators.md)
+  - [C ilova: derive qilinadigan traitlar](appendix-03-derivable-traits.md)
+  - [D ilova: foydali dasturlash vositalari](appendix-04-useful-development-tools.md)
+  - [E ilova: editionlar](appendix-05-editions.md)
+  - [F ilova: kitobning tarjimalari](appendix-06-translation.md)
+  - [G ilova: Rust qanday yaratiladi va “nightly Rust”](appendix-07-nightly-rust.md)
 
 ## Atamalar
 

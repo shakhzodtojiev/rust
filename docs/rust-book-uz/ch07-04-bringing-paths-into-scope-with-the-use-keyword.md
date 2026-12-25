@@ -104,7 +104,7 @@ pub fn eat_at_restaurant() {
 
 *7-13-listing: `add_to_waitlist` funksiyasini `use` bilan scopega olib kirish, bu idiomatik emas*
 
-7-11-listing ham, 7-13-listing ham bir xil vazifani bajarsa-da, funksiyani `use` bilan scopega olib kirishning idiomatik usuli 7-11-listing. Funksiyaning ota modulini `use` bilan scopega olib kirsak, funksiyani chaqirganda ota modulni ko'rsatishimiz kerak bo'ladi. Funksiyani chaqirganda ota modulni ko'rsatish funksiya shu yerning o'zida aniqlanmaganini aniq bildiradi va shu bilan birga to'liq yo'lni takrorlashni eng kam darajaga tushiradi. 7-13-listingdagi kodda esa `add_to_waitlist` qayerda aniqlangani noaniq.
+7-11-listing ham, 7-13-listing ham bir xil vazifani bajarsa-da, funksiyani `use` bilan scopega olib kirishning idiomatik, ya'ni Rustda qabul qilingan usuli 7-11-listing. Funksiyaning ota modulini `use` bilan scopega olib kirsak, funksiyani chaqirganda ota modulni ko'rsatishimiz kerak bo'ladi. Funksiyani chaqirganda ota modulni ko'rsatish funksiya shu yerning o'zida aniqlanmaganini aniq bildiradi va shu bilan birga to'liq yo'lni takrorlashni eng kam darajaga tushiradi. 7-13-listingdagi kodda esa `add_to_waitlist` qayerda aniqlangani noaniq.
 
 Boshqa tomondan, structlar, enumlar va boshqa elementlarni `use` bilan olib kirganda to'liq yo'lni ko'rsatish idiomatik hisoblanadi. 7-14-listing standart kutubxonadagi `HashMap` structini binary crate scopeiga olib kirishning idiomatik usulini ko'rsatadi.
 

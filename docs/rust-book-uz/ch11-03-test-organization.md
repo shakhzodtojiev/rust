@@ -165,7 +165,7 @@ Integratsion testlar ko'paygani sari ularni tartibga solish uchun *tests* papkas
 
 ```rust
 pub fn setup() {
-    // setup code specific to your library's tests would go here
+    // kutubxonangiz testlariga xos tayyorlov kodi shu yerda bo'ladi
 }
 ```
 

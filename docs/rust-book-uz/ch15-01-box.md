@@ -133,7 +133,7 @@ enum Message {
 
 Buni Rust 15-2-listingdagi `List` enumi kabi rekursiv turga qancha joy kerakligini aniqlashga uringanda nima bo'lishi bilan taqqoslang. Kompilyator `i32` turidagi qiymatni va `List` turidagi qiymatni saqlaydigan `Cons` variantini ko'rib chiqishdan boshlaydi. Demak, `Cons` ga `i32` o'lchami bilan `List` o'lchamining yig'indisiga teng joy kerak. `List` turiga qancha xotira kerakligini aniqlash uchun kompilyator `Cons` variantidan boshlab, variantlarni ko'rib chiqadi. `Cons` varianti `i32` turidagi qiymatni va `List` turidagi qiymatni saqlaydi va 15-1-rasmda ko'rsatilganidek, bu jarayon cheksiz davom etadi.
 
-![Cheksiz Cons list: “Cons” deb belgilangan to'rtburchak ikkita kichikroq to'rtburchakka bo'lingan. Birinchi kichik to'rtburchakda “i32” yozuvi, ikkinchisida “Cons” yozuvi va tashqi “Cons” to'rtburchagining kichikroq nusxasi bor. “Cons” to'rtburchaklari o'zining tobora kichikroq nusxalarini saqlashda davom etadi, eng kichik qulay o'lchamdagi to'rtburchakda esa bu takrorlanish abadiy davom etishini bildiradigan cheksizlik belgisi bor.](img/trpl15-01.svg)
+<img src="img/trpl15-01.svg" width="50%" alt="Cheksiz Cons list: “Cons” deb belgilangan to'rtburchak ikkita kichikroq to'rtburchakka bo'lingan. Birinchi kichik to'rtburchakda “i32” yozuvi, ikkinchisida “Cons” yozuvi va tashqi “Cons” to'rtburchagining kichikroq nusxasi bor. “Cons” to'rtburchaklari o'zining tobora kichikroq nusxalarini saqlashda davom etadi, eng kichik qulay o'lchamdagi to'rtburchakda esa bu takrorlanish abadiy davom etishini bildiradigan cheksizlik belgisi bor.">
 
 *15-1-rasm: Cheksiz `Cons` variantlaridan iborat cheksiz `List`*
 

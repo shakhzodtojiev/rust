@@ -13,7 +13,7 @@ Hujjat izohlarida ikkita emas, uchta qiya chiziq `///` ishlatiladi va ular matnn
 **Fayl nomi: src/lib.rs**
 
 ```rust
-/// Adds one to the number given.
+/// Berilgan songa bir qo'shadi.
 ///
 /// # Examples
 ///
@@ -76,10 +76,10 @@ Masalan, `add_one` funksiyasi bor `my_crate` crateining maqsadini tasvirlaydigan
 ```rust
 //! # My Crate
 //!
-//! `my_crate` is a collection of utilities to make performing certain
-//! calculations more convenient.
+//! `my_crate` ma'lum hisoblashlarni bajarishni qulayroq qiladigan
+//! utilitlar to'plami.
 
-/// Adds one to the number given.
+/// Berilgan songa bir qo'shadi.
 // --snip--
 ```
 
@@ -112,17 +112,17 @@ Masalan, badiiy tushunchalarni modellashtirish uchun `art` nomli kutubxona yarat
 ```rust
 //! # Art
 //!
-//! A library for modeling artistic concepts.
+//! San'at tushunchalarini modellashtirish uchun kutubxona.
 
 pub mod kinds {
-    /// The primary colors according to the RYB color model.
+    /// RYB rang modeliga ko'ra asosiy ranglar.
     pub enum PrimaryColor {
         Red,
         Yellow,
         Blue,
     }
 
-    /// The secondary colors according to the RYB color model.
+    /// RYB rang modeliga ko'ra ikkilamchi ranglar.
     pub enum SecondaryColor {
         Orange,
         Green,
@@ -133,8 +133,8 @@ pub mod kinds {
 pub mod utils {
     use crate::kinds::*;
 
-    /// Combines two primary colors in equal amounts to create
-    /// a secondary color.
+    /// Ikki asosiy rangni teng miqdorda aralashtirib,
+    /// ikkilamchi rang hosil qiladi.
     pub fn mix(c1: PrimaryColor, c2: PrimaryColor) -> SecondaryColor {
         // --snip--
     }
@@ -177,7 +177,7 @@ Ichki tuzilmani public APIdan olib tashlash uchun, 14-5-listingda ko'rsatilganid
 ```rust
 //! # Art
 //!
-//! A library for modeling artistic concepts.
+//! San'at tushunchalarini modellashtirish uchun kutubxona.
 
 pub use self::kinds::PrimaryColor;
 pub use self::kinds::SecondaryColor;

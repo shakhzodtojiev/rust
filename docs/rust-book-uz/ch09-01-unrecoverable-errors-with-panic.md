@@ -1,6 +1,6 @@
 # 9.1. `panic!` va tuzatib bo'lmaydigan xatolar
 
-Ba'zan kodingizda yomon narsalar yuz beradi va bu haqda hech narsa qilolmaysiz. Bunday hollar uchun Rustda `panic!` makrosi bor. Amalda panicni ikki yo'l bilan keltirib chiqarish mumkin: kodimizni panic qildiradigan amal bajarish (masalan, massivga oxiridan keyingi joydan murojaat qilish) yoki `panic!` makrosini ochiq chaqirish. Ikkala holda ham dasturimizda panic yuz beradi. Standart holatda bu paniclar xato xabarini chiqaradi, stackni ortga o'raydi (unwind), tozalaydi va dasturni tugatadi. Muhit o'zgaruvchisi yordamida, panic manbasini topish osonroq bo'lishi uchun, panic yuz berganda Rust chaqiruvlar stackini ko'rsatadigan qilishingiz ham mumkin.
+Ba'zan kodingizda yomon narsalar yuz beradi va bu haqda hech narsa qilolmaysiz. Bunday hollar uchun Rustda `panic!` makrosi bor. Amalda panicni ikki yo'l bilan keltirib chiqarish mumkin: kodimizni panic qildiradigan amal bajarish (masalan, massivga oxiridan keyingi joydan murojaat qilish) yoki `panic!` makrosini ochiq chaqirish. Ikkala holda ham dasturimizda panic yuz beradi. Standart holatda bu paniclar xato xabarini chiqaradi, stackni yechadi (unwind), tozalaydi va dasturni tugatadi. Muhit o'zgaruvchisi yordamida, panic manbasini topish osonroq bo'lishi uchun, panic yuz berganda Rust chaqiruvlar stackini ko'rsatadigan qilishingiz ham mumkin.
 
 > ## Panicga javoban stackni yechish (unwinding) yoki darhol to'xtash (aborting)
 >

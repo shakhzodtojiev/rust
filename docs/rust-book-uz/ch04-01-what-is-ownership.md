@@ -45,11 +45,11 @@ let s = "hello";
 `s` o'zgaruvchisi string literalga ishora qiladi, bunda string qiymati dasturimiz matniga qotirib yozilgan. O'zgaruvchi e'lon qilingan joyidan joriy scope oxirigacha yaroqli. 4-1-listingda `s` o'zgaruvchisi qayerda yaroqli bo'lishini izohlarda ko'rsatgan dastur berilgan.
 
 ```rust
-    {                      // s is not valid here, since it's not yet declared
-        let s = "hello";   // s is valid from this point forward
+    {                      // s bu yerda yaroqsiz, chunki u hali e'lon qilinmagan
+        let s = "hello";   // s shu joydan boshlab yaroqli
 
-        // do stuff with s
-    }                      // this scope is now over, and s is no longer valid
+        // s bilan biror ish qilamiz
+    }                      // bu scope tugadi va s endi yaroqsiz
 ```
 
 *4-1-listing: O'zgaruvchi va u yaroqli bo'lgan scope*
@@ -80,9 +80,9 @@ Bunday stringni o'zgartirish *mumkin*:
 ```rust
     let mut s = String::from("hello");
 
-    s.push_str(", world!"); // push_str() appends a literal to a String
+    s.push_str(", world!"); // push_str() Stringga literal qo'shadi
 
-    println!("{s}"); // this will print `hello, world!`
+    println!("{s}"); // bu `hello, world!` ni chiqaradi
 ```
 
 Xo'sh, bu yerda qanday farq bor? Nega `String` ni o'zgartirish mumkin-u, literallarni yo'q? Farq bu ikki tur xotira bilan qanday ishlashida.
@@ -104,11 +104,11 @@ Rust boshqa yo'ldan boradi: xotiraga egalik qiladigan o'zgaruvchi scopedan chiqi
 
 ```rust
     {
-        let s = String::from("hello"); // s is valid from this point forward
+        let s = String::from("hello"); // s shu joydan boshlab yaroqli
 
-        // do stuff with s
-    }                                  // this scope is now over, and s is no
-                                       // longer valid
+        // s bilan biror ish qilamiz
+    }                                  // bu scope tugadi va s endi
+                                       // yaroqsiz
 ```
 
 `String` ga kerak bo'lgan xotirani ajratuvchiga qaytarishimiz mumkin bo'lgan tabiiy payt bor: `s` scopedan chiqqanda. O'zgaruvchi scopedan chiqqanda, Rust biz uchun maxsus funksiyani chaqiradi. Bu funksiya `drop` deb ataladi va `String` muallifi xotirani qaytaradigan kodni shu yerga joylashi mumkin. Rust `drop` ni yopuvchi jingalak qavsda avtomatik chaqiradi.
@@ -143,7 +143,7 @@ Bu juda o'xshash ko'rinadi, shuning uchun u ham xuddi shunday ishlaydi, ya'ni ik
 
 Ichkarida `String` bilan nima sodir bo'layotganini ko'rish uchun 4-1-rasmga qarang. `String` chap tomonda ko'rsatilgan uch qismdan iborat: string tarkibi saqlanadigan xotiraga ko'rsatuvchi pointer, uzunlik va sig'im. Bu ma'lumotlar guruhi stackda saqlanadi. O'ng tomonda heapdagi string tarkibi saqlanadigan xotira turibdi.
 
-![Ikki jadval: birinchi jadvalda s1 ning stackdagi ko'rinishi bor, u uzunlik (5), sig'im (5) va ikkinchi jadvaldagi birinchi qiymatga ko'rsatuvchi pointerdan iborat. Ikkinchi jadvalda string ma'lumotining heapdagi ko'rinishi baytma-bayt berilgan.](img/trpl04-01.svg)
+<img src="img/trpl04-01.svg" width="50%" alt="Ikki jadval: birinchi jadvalda s1 ning stackdagi ko'rinishi bor, u uzunlik (5), sig'im (5) va ikkinchi jadvaldagi birinchi qiymatga ko'rsatuvchi pointerdan iborat. Ikkinchi jadvalda string ma'lumotining heapdagi ko'rinishi baytma-bayt berilgan.">
 
 *4-1-rasm: `s1` ga bog'langan `"hello"` qiymatli `String` ning xotiradagi ko'rinishi*
 
@@ -151,13 +151,13 @@ Uzunlik `String` tarkibi hozir necha bayt xotira ishlatayotganini bildiradi. Sig
 
 `s1` ni `s2` ga berganimizda, `String` ma'lumoti nusxalanadi, ya'ni stackda turgan pointer, uzunlik va sig'imdan nusxa olamiz. Pointer ko'rsatayotgan heapdagi ma'lumotdan nusxa olmaymiz. Boshqacha aytganda, ma'lumotning xotiradagi ko'rinishi 4-2-rasmdagidek bo'ladi.
 
-![Uch jadval: s1 va s2 jadvallari mos ravishda shu stringlarning stackdagi ko'rinishini ifodalaydi va ikkalasi ham heapdagi bir xil string ma'lumotiga ko'rsatib turibdi.](img/trpl04-02.svg)
+<img src="img/trpl04-02.svg" width="50%" alt="Uch jadval: s1 va s2 jadvallari mos ravishda shu stringlarning stackdagi ko'rinishini ifodalaydi va ikkalasi ham heapdagi bir xil string ma'lumotiga ko'rsatib turibdi.">
 
 *4-2-rasm: `s1` ning pointeri, uzunligi va sig'imidan nusxa olgan `s2` o'zgaruvchisining xotiradagi ko'rinishi*
 
 Xotira 4-3-rasmdagidek *ko'rinmaydi*. Rust heapdagi ma'lumotdan ham nusxa olganida, xotira o'sha rasmdagidek bo'lardi. Rust shunday qilganida va heapdagi ma'lumot katta bo'lganida, `s2 = s1` amali ishlash vaqtidagi tezlik jihatidan juda qimmatga tushishi mumkin edi.
 
-![To'rt jadval: ikkitasi s1 va s2 ning stackdagi ma'lumotini ifodalaydi va har biri heapdagi string ma'lumotining o'z nusxasiga ko'rsatadi.](img/trpl04-03.svg)
+<img src="img/trpl04-03.svg" width="50%" alt="To'rt jadval: ikkitasi s1 va s2 ning stackdagi ma'lumotini ifodalaydi va har biri heapdagi string ma'lumotining o'z nusxasiga ko'rsatadi.">
 
 *4-3-rasm: Rust heapdagi ma'lumotdan ham nusxa olganida, `s2 = s1` qilishi mumkin bo'lgan boshqa variant*
 
@@ -201,7 +201,7 @@ error: could not compile `ownership` (bin "ownership") due to 1 previous error
 
 Boshqa tillar bilan ishlaganda *sayoz nusxa* (shallow copy) va *chuqur nusxa* (deep copy) atamalarini eshitgan bo'lsangiz, ma'lumotning o'zidan nusxa olmasdan pointer, uzunlik va sig'imdan nusxa olish sayoz nusxa olishga o'xshab tuyulsa kerak. Lekin Rust birinchi o'zgaruvchini yaroqsiz ham qilgani uchun bu sayoz nusxa emas, *ko'chirish* (move) deb ataladi. Bu misolda `s1` `s2` ga *ko'chirildi* deymiz. Demak, aslida sodir bo'ladigan narsa 4-4-rasmda ko'rsatilgan.
 
-![Uch jadval: s1 va s2 jadvallari mos ravishda shu stringlarning stackdagi ko'rinishini ifodalaydi va ikkalasi ham heapdagi bir xil string ma'lumotiga ko'rsatib turibdi. s1 jadvali kulrang qilib qo'yilgan, chunki s1 endi yaroqli emas, heapdagi ma'lumotga faqat s2 orqali murojaat qilish mumkin.](img/trpl04-04.svg)
+<img src="img/trpl04-04.svg" width="50%" alt="Uch jadval: s1 va s2 jadvallari mos ravishda shu stringlarning stackdagi ko'rinishini ifodalaydi va ikkalasi ham heapdagi bir xil string ma'lumotiga ko'rsatib turibdi. s1 jadvali kulrang qilib qo'yilgan, chunki s1 endi yaroqli emas, heapdagi ma'lumotga faqat s2 orqali murojaat qilish mumkin.">
 
 *4-4-rasm: `s1` yaroqsiz qilingandan keyin xotiradagi ko'rinish*
 
@@ -222,7 +222,7 @@ Scope, ownership va xotirani `drop` funksiyasi orqali bo'shatish orasidagi bog'l
 
 Avval `s` o'zgaruvchisini e'lon qilib, uni `"hello"` qiymatli `String` ga bog'laymiz. Keyin darhol `"ahoy"` qiymatli yangi `String` yaratib, uni `s` ga beramiz. Shu paytda heapdagi asl qiymatga hech narsa ishora qilmaydi. 4-5-rasm endi stack va heapdagi ma'lumotni ko'rsatadi:
 
-![Bitta jadval stackdagi string qiymatini ifodalaydi va heapdagi ikkinchi string ma'lumotiga (ahoy) ko'rsatadi. Asl string ma'lumoti (hello) kulrang qilib qo'yilgan, chunki unga endi murojaat qilib bo'lmaydi.](img/trpl04-05.svg)
+<img src="img/trpl04-05.svg" width="50%" alt="Bitta jadval stackdagi string qiymatini ifodalaydi va heapdagi ikkinchi string ma'lumotiga (ahoy) ko'rsatadi. Asl string ma'lumoti (hello) kulrang qilib qo'yilgan, chunki unga endi murojaat qilib bo'lmaydi.">
 
 *4-5-rasm: boshlang'ich qiymat butunlay almashtirilgandan keyin xotiradagi ko'rinish*
 
@@ -284,28 +284,28 @@ Funksiyaga qiymat berish mexanikasi o'zgaruvchiga qiymat berishga o'xshaydi. Fun
 
 ```rust
 fn main() {
-    let s = String::from("hello");  // s comes into scope
+    let s = String::from("hello");  // s scopega kiradi
 
-    takes_ownership(s);             // s's value moves into the function...
-                                    // ... and so is no longer valid here
+    takes_ownership(s);             // s ning qiymati funksiyaga ko'chadi...
+                                    // ... va shuning uchun bu yerda endi yaroqsiz
 
-    let x = 5;                      // x comes into scope
+    let x = 5;                      // x scopega kiradi
 
-    makes_copy(x);                  // Because i32 implements the Copy trait,
-                                    // x does NOT move into the function,
-                                    // so it's okay to use x afterward.
+    makes_copy(x);                  // i32 Copy traitini implement qilgani uchun
+                                    // x funksiyaga KO'CHMAYDI,
+                                    // demak, undan keyin ham foydalanish mumkin.
 
-} // Here, x goes out of scope, then s. However, because s's value was moved,
-  // nothing special happens.
+} // Bu yerda x, keyin s scopedan chiqadi. Biroq s ning qiymati ko'chirilgani
+  // uchun hech qanday alohida narsa bo'lmaydi.
 
-fn takes_ownership(some_string: String) { // some_string comes into scope
+fn takes_ownership(some_string: String) { // some_string scopega kiradi
     println!("{some_string}");
-} // Here, some_string goes out of scope and `drop` is called. The backing
-  // memory is freed.
+} // Bu yerda some_string scopedan chiqadi va `drop` chaqiriladi. Uning
+  // xotirasi bo'shatiladi.
 
-fn makes_copy(some_integer: i32) { // some_integer comes into scope
+fn makes_copy(some_integer: i32) { // some_integer scopega kiradi
     println!("{some_integer}");
-} // Here, some_integer goes out of scope. Nothing special happens.
+} // Bu yerda some_integer scopedan chiqadi. Alohida narsa bo'lmaydi.
 ```
 
 *4-3-listing: Ownership va scope izohlar bilan ko'rsatilgan funksiyalar*
@@ -320,34 +320,34 @@ Qiymat qaytarish ham ownershipni uzatishi mumkin. 4-4-listingda 4-3-listingdagig
 
 ```rust
 fn main() {
-    let s1 = gives_ownership();        // gives_ownership moves its return
-                                       // value into s1
+    let s1 = gives_ownership();        // gives_ownership qaytaradigan
+                                       // qiymatini s1 ga ko'chiradi
 
-    let s2 = String::from("hello");    // s2 comes into scope
+    let s2 = String::from("hello");    // s2 scopega kiradi
 
-    let s3 = takes_and_gives_back(s2); // s2 is moved into
-                                       // takes_and_gives_back, which also
-                                       // moves its return value into s3
-} // Here, s3 goes out of scope and is dropped. s2 was moved, so nothing
-  // happens. s1 goes out of scope and is dropped.
+    let s3 = takes_and_gives_back(s2); // s2 takes_and_gives_back ga
+                                       // ko'chiriladi, u esa qaytaradigan
+                                       // qiymatini s3 ga ko'chiradi
+} // Bu yerda s3 scopedan chiqadi va drop qilinadi. s2 ko'chirilgan, unga
+  // hech narsa bo'lmaydi. s1 scopedan chiqadi va drop qilinadi.
 
-fn gives_ownership() -> String {       // gives_ownership will move its
-                                       // return value into the function
-                                       // that calls it
+fn gives_ownership() -> String {       // gives_ownership qaytaradigan
+                                       // qiymatini uni chaqirgan
+                                       // funksiyaga ko'chiradi
 
-    let some_string = String::from("yours"); // some_string comes into scope
+    let some_string = String::from("yours"); // some_string scopega kiradi
 
-    some_string                        // some_string is returned and
-                                       // moves out to the calling
-                                       // function
+    some_string                        // some_string qaytariladi va
+                                       // chaqiruvchi funksiyaga
+                                       // ko'chib chiqadi
 }
 
-// This function takes a String and returns a String.
+// Bu funksiya String oladi va String qaytaradi.
 fn takes_and_gives_back(a_string: String) -> String {
-    // a_string comes into
-    // scope
+    // a_string scopega
+    // kiradi
 
-    a_string  // a_string is returned and moves out to the calling function
+    a_string  // a_string qaytariladi va chaqiruvchi funksiyaga ko'chib chiqadi
 }
 ```
 
@@ -371,7 +371,7 @@ fn main() {
 }
 
 fn calculate_length(s: String) -> (String, usize) {
-    let length = s.len(); // len() returns the length of a String
+    let length = s.len(); // len() String uzunligini qaytaradi
 
     (s, length)
 }

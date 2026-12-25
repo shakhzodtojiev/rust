@@ -199,7 +199,7 @@ async fn timeout<F: Future>(
     future_to_try: F,
     max_time: Duration,
 ) -> Result<F::Output, Duration> {
-    // Here is where our implementation will go!
+    // Implementatsiyamiz shu yerda bo'ladi!
 }
 ```
 
@@ -249,4 +249,4 @@ Shu bilan bir vaqtda bir nechta future bilan ishlashning bir qancha usullarini k
 
 ---
 
-[← 17.2. Concurrencyni async bilan qo'llash](ch17-02-concurrency-with-async.md) | [Mundarija](README.md)
+[← 17.2. Concurrencyni async bilan qo'llash](ch17-02-concurrency-with-async.md) | [Mundarija](README.md) | [17.4. Streamlar: ketma-ket keladigan futurelar →](ch17-04-streams.md)

@@ -125,8 +125,8 @@ let apples = 5;
 Bu qator `apples` nomli yangi o'zgaruvchi yaratadi va uni `5` qiymatiga bog'laydi. Rustda o'zgaruvchilar standart holatda o'zgarmas (immutable) bo'ladi, ya'ni o'zgaruvchiga qiymat berilgach, u qiymat o'zgarmaydi. Bu tushunchani 3-bobning [“O'zgaruvchilar va o'zgaruvchanlik”][variables-and-mutability] bo'limida batafsil muhokama qilamiz. O'zgaruvchini o'zgaruvchan (mutable) qilish uchun nomi oldiga `mut` qo'shamiz:
 
 ```rust
-let apples = 5; // immutable
-let mut bananas = 5; // mutable
+let apples = 5; // o'zgarmas
+let mut bananas = 5; // o'zgaruvchan
 ```
 
 > Eslatma: `//` sintaksisi qator oxirigacha davom etadigan izohni boshlaydi. Rust izohdagi hamma narsani e'tiborsiz qoldiradi. Izohlarni [3-bobda][comments] batafsilroq muhokama qilamiz.

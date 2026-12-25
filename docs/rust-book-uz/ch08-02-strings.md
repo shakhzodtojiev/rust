@@ -14,7 +14,7 @@ Asosiy tilga yozilmagan, Rust standart kutubxonasi taqdim etadigan `String` turi
 
 ## Yangi string yaratish
 
-`Vec<T>` da bor amallarning ko'pi `String` da ham bor, chunki `String` aslida ba'zi qo'shimcha kafolatlar, cheklovlar va imkoniyatlarga ega baytlar vectorining o'ramasi (wrapper) sifatida implement qilingan. `Vec<T>` va `String` da bir xil ishlaydigan funksiyaga misol 8-11-listingda ko'rsatilgan, instance yaratadigan `new` funksiyasi.
+`Vec<T>` da bor amallarning ko'pi `String` da ham bor, chunki `String` aslida ba'zi qo'shimcha kafolatlar, cheklovlar va imkoniyatlarga ega baytlar vectori ustidagi o'rovchi (wrapper) sifatida implement qilingan. `Vec<T>` va `String` da bir xil ishlaydigan funksiyaga misol 8-11-listingda ko'rsatilgan, instance yaratadigan `new` funksiyasi.
 
 ```rust
     let mut s = String::new();
@@ -29,7 +29,7 @@ Bu qator `s` nomli yangi, bo'sh string yaratadi, keyin unga ma'lumot yuklashimiz
 
     let s = data.to_string();
 
-    // The method also works on a literal directly:
+    // Metod to'g'ridan-to'g'ri literalda ham ishlaydi:
     let s = "initial contents".to_string();
 ```
 
@@ -115,7 +115,7 @@ Ko'pincha mavjud ikkita stringni birlashtirmoqchi bo'lasiz. Buning bir usuli 8-1
 ```rust
     let s1 = String::from("Hello, ");
     let s2 = String::from("world!");
-    let s3 = s1 + &s2; // note s1 has been moved here and can no longer be used
+    let s3 = s1 + &s2; // e'tibor bering, s1 bu yerda ko'chirildi va undan endi foydalanib bo'lmaydi
 ```
 
 *8-18-listing: Ikkita `String` qiymatini yangi `String` qiymatiga birlashtirish uchun `+` operatoridan foydalanish*
