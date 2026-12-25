@@ -10,7 +10,7 @@ Bir vaqtda bir nechta vazifani bajarish uchun dasturingizdagi hisoblashni bir ne
 
 Rust threadlardan foydalanishning salbiy ta'sirlarini kamaytirishga harakat qiladi, lekin ko'p threadli kontekstda dasturlash baribir puxta o'ylashni va bitta threadda ishlaydigan dasturlarnikidan farq qiladigan kod tuzilmasini talab qiladi.
 
-Dasturlash tillari threadlarni bir necha xil usulda implement qiladi va ko'p operatsion tizimlar yangi threadlarni yaratish uchun dasturlash tili chaqira oladigan APIni taqdim etadi. Rust standart kutubxonasi thread implementatsiyasining *1:1* modelidan foydalanadi, unda dastur tilning bitta threadi uchun operatsion tizimning bitta threadidan foydalanadi. 1:1 modelidan farq qiladigan murosalarga ega boshqa thread modellarini implement qiladigan cratelar ham bor. (Keyingi bobda ko'radigan Rustning async tizimi ham concurrencyga yana bir yondashuvni beradi.)
+Dasturlash tillari threadlarni bir necha xil usulda implement qiladi va ko'p operatsion tizimlar yangi threadlarni yaratish uchun dasturlash tili chaqira oladigan APIni taqdim etadi. Rust standart kutubxonasi thread implementatsiyasining *1:1* modelidan foydalanadi, unda dastur tilning bitta threadi uchun operatsion tizimning bitta threadidan foydalanadi. Boshqa thread modellarini implement qiladigan cratelar ham bor, ularning yutuq va kamchiliklari 1:1 modelinikidan farq qiladi. (Keyingi bobda ko'radigan Rustning async tizimi ham concurrencyga yana bir yondashuvni beradi.)
 
 <a id="creating-a-new-thread-with-spawn"></a>
 

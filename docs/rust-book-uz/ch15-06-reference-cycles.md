@@ -285,7 +285,7 @@ Hisoblarni va qiymatlarni drop qilishni boshqaradigan butun mantiq `Rc<T>` va `W
 
 ## Xulosa
 
-Bu bobda Rust oddiy referencelar bilan standart holatda beradiganidan farq qiladigan kafolatlar va murosalar uchun smart pointerlardan qanday foydalanish ko'rib chiqildi. `Box<T>` turining o'lchami ma'lum va u heapda ajratilgan ma'lumotni ko'rsatadi. `Rc<T>` turi ma'lumotning bir nechta egasi bo'lishi uchun heapdagi ma'lumotga referencelar sonini kuzatib boradi. `RefCell<T>` turi o'zining ichki o'zgaruvchanligi bilan bizga o'zgarmas tur kerak bo'lib, shu turning ichki qiymatini o'zgartirish zarur bo'lganda foydalana oladigan turni beradi. U borrowing qoidalarini ham kompilyatsiya vaqtida emas, ishlash vaqtida tekshiradi.
+Bu bobda smart pointerlardan qanday foydalanish ko'rib chiqildi: ularning kafolatlari, yutuq va kamchiliklari Rust oddiy referencelar bilan standart holatda beradiganidan farq qiladi. `Box<T>` turining o'lchami ma'lum va u heapda ajratilgan ma'lumotni ko'rsatadi. `Rc<T>` turi ma'lumotning bir nechta egasi bo'lishi uchun heapdagi ma'lumotga referencelar sonini kuzatib boradi. `RefCell<T>` turi o'zining ichki o'zgaruvchanligi bilan bizga o'zgarmas tur kerak bo'lib, shu turning ichki qiymatini o'zgartirish zarur bo'lganda foydalana oladigan turni beradi. U borrowing qoidalarini ham kompilyatsiya vaqtida emas, ishlash vaqtida tekshiradi.
 
 Smart pointerlar funksionalligining katta qismini ta'minlaydigan `Deref` va `Drop` traitlari ham muhokama qilindi. Xotira sizishiga olib kelishi mumkin bo'lgan reference halqalarini va `Weak<T>` yordamida ularning oldini qanday olishni o'rgandik.
 

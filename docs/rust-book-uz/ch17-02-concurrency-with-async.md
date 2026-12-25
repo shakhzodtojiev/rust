@@ -148,9 +148,9 @@ Futurelarni await qilishning mana bu variantlaridan ba'zilarini sinab, ular nima
 
 Qo'shimcha sinov sifatida, kodni ishga tushirishdan *oldin* har bir holatda natija qanday bo'lishini aniqlay olasizmi, ko'ring!
 
-<a id="sending-data-between-two-tasks-using-message-passing"></a>
-
 <a id="message-passing"></a>
+
+<a id="sending-data-between-two-tasks-using-message-passing"></a>
 
 ## Ikki task orasida ma'lumotni xabar uzatish bilan yuborish
 
