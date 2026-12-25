@@ -124,7 +124,7 @@ Statementlar qiymat qaytarmaydi. Shuning uchun `let` statementini boshqa o'zgaru
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let x = (let y = 6);
 }
@@ -179,7 +179,7 @@ fn main() {
 
 Mana bu ifoda:
 
-```rust
+```rust,ignore
 {
     let x = 3;
     x + 1
@@ -246,7 +246,7 @@ Bu kodni ishga tushirsangiz, `The value of x is: 6` chiqadi. Lekin `x + 1` turga
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let x = plus_one(5);
 

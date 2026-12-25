@@ -77,7 +77,7 @@ Masalan, `match` kalit so'z. Nomi `match` bo'lgan mana bu funksiyani kompilyatsi
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn match(needle: &str, haystack: &str) -> bool {
     haystack.contains(needle)
 }

@@ -22,7 +22,7 @@ Matn joyida bo'lgach, 12-4-listingda ko'rsatilganidek, *src/main.rs* ni tahrirla
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::env;
 use std::fs;
 

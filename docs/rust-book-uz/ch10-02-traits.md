@@ -14,7 +14,7 @@ Masalan, har xil turdagi va miqdordagi matnni saqlaydigan bir nechta structimiz 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub trait Summary {
     fn summarize(&self) -> String;
 }
@@ -36,7 +36,7 @@ Trait tanasida bir nechta metod bo'lishi mumkin: metod signaturalari har qatorda
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct NewsArticle {
     pub headline: String,
     pub location: String,
@@ -70,7 +70,7 @@ Traitni tur uchun implement qilish oddiy metodlarni yozishga o'xshaydi. Farqi sh
 
 Endi kutubxona `Summary` traitini `NewsArticle` va `SocialPost` uchun implement qilgani sababli, crate foydalanuvchilari `NewsArticle` va `SocialPost` instancelarida trait metodlarini xuddi oddiy metodlarni chaqirgandek chaqira oladi. Yagona farqi shuki, foydalanuvchi turlar bilan birga traitni ham scopega olib kirishi kerak. Binary crate `aggregator` kutubxona crateimizdan qanday foydalanishi mumkinligiga misol:
 
-```rust
+```rust,ignore
 use aggregator::{SocialPost, Summary};
 
 fn main() {
@@ -101,7 +101,7 @@ Ba'zan har bir turda hamma metodlar uchun implementatsiya talab qilish o'rniga, 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub trait Summary {
     fn summarize(&self) -> String {
         String::from("(Read more...)")
@@ -115,7 +115,7 @@ pub trait Summary {
 
 Endi `summarize` metodini `NewsArticle` da bevosita aniqlamayotgan bo'lsak ham, standart implementatsiyani berdik va `NewsArticle` `Summary` traitini implement qilishini ko'rsatdik. Natijada `NewsArticle` instanceida `summarize` metodini hali ham chaqira olamiz, mana bunday:
 
-```rust
+```rust,ignore
     let article = NewsArticle {
         headline: String::from("Penguins win the Stanley Cup Championship!"),
         location: String::from("Pittsburgh, PA, USA"),
@@ -135,7 +135,7 @@ Standart implementatsiyani yaratish 10-13-listingdagi `SocialPost` uchun `Summar
 
 Standart implementatsiyalar shu traitdagi boshqa metodlarni chaqirishi mumkin, hatto o'sha metodlarning standart implementatsiyasi bo'lmasa ham. Shu tariqa trait ko'p foydali funksionallik berib, implement qiluvchilardan uning faqat kichik qismini ko'rsatishni talab qilishi mumkin. Masalan, `Summary` traitini implementatsiyasi talab qilinadigan `summarize_author` metodi bilan aniqlab, keyin `summarize_author` metodini chaqiradigan standart implementatsiyali `summarize` metodini aniqlashimiz mumkin:
 
-```rust
+```rust,ignore
 pub trait Summary {
     fn summarize_author(&self) -> String;
 
@@ -147,7 +147,7 @@ pub trait Summary {
 
 `Summary` ning bu versiyasidan foydalanish uchun traitni tur uchun implement qilganda faqat `summarize_author` ni aniqlashimiz kerak:
 
-```rust
+```rust,ignore
 impl Summary for SocialPost {
     fn summarize_author(&self) -> String {
         format!("@{}", self.username)
@@ -157,7 +157,7 @@ impl Summary for SocialPost {
 
 `summarize_author` ni aniqlaganimizdan keyin `SocialPost` structining instancelarida `summarize` ni chaqira olamiz va `summarize` ning standart implementatsiyasi biz bergan `summarize_author` ta'rifini chaqiradi. `summarize_author` ni implement qilganimiz uchun `Summary` traiti boshqa kod yozishni talab qilmasdan bizga `summarize` metodining xatti-harakatini berdi. U quyidagicha ko'rinadi:
 
-```rust
+```rust,ignore
     let post = SocialPost {
         username: String::from("horse_ebooks"),
         content: String::from(
@@ -180,7 +180,7 @@ E'tibor bering, xuddi shu metodning qayta yozilgan implementatsiyasidan standart
 
 Traitlarni qanday aniqlash va implement qilishni bilganingizdan keyin, ko'plab har xil turlarni qabul qiladigan funksiyalarni aniqlash uchun traitlardan qanday foydalanishni o'rganishimiz mumkin. 10-13-listingda `NewsArticle` va `SocialPost` turlari uchun implement qilgan `Summary` traitimizdan foydalanib, `Summary` traitini implement qiladigan biror turdagi `item` parametrida `summarize` metodini chaqiradigan `notify` funksiyasini aniqlaymiz. Buning uchun `impl Trait` sintaksisidan foydalanamiz, mana bunday:
 
-```rust
+```rust,ignore
 pub fn notify(item: &impl Summary) {
     println!("Breaking news! {}", item.summarize());
 }
@@ -192,7 +192,7 @@ pub fn notify(item: &impl Summary) {
 
 `impl Trait` sintaksisi oddiy holatlar uchun ishlaydi, lekin aslida u *trait bound* deb ataladigan uzunroq shaklning sintaktik qulayligi. U quyidagicha ko'rinadi:
 
-```rust
+```rust,ignore
 pub fn notify<T: Summary>(item: &T) {
     println!("Breaking news! {}", item.summarize());
 }
@@ -202,13 +202,13 @@ Bu uzunroq shakl oldingi bo'limdagi misol bilan teng kuchli, lekin ko'proq yozis
 
 `impl Trait` sintaksisi qulay va oddiy holatlarda kodni ixchamroq qiladi, to'liqroq trait bound sintaksisi esa boshqa holatlarda ko'proq murakkablikni ifodalay oladi. Masalan, `Summary` ni implement qiladigan ikkita parametrimiz bo'lishi mumkin. Buni `impl Trait` sintaksisi bilan quyidagicha qilamiz:
 
-```rust
+```rust,ignore
 pub fn notify(item1: &impl Summary, item2: &impl Summary) {
 ```
 
 Bu funksiya `item1` va `item2` ning turlari har xil bo'lishiga ruxsat berishini xohlasak, `impl Trait` ishlatish mos keladi (ikkala tur ham `Summary` ni implement qilsa bo'ldi). Biroq ikkala parametrni bir xil turda bo'lishga majburlamoqchi bo'lsak, trait bounddan foydalanishimiz shart, mana bunday:
 
-```rust
+```rust,ignore
 pub fn notify<T: Summary>(item1: &T, item2: &T) {
 ```
 
@@ -218,13 +218,13 @@ pub fn notify<T: Summary>(item1: &T, item2: &T) {
 
 Birdan ortiq trait bound ham ko'rsatishimiz mumkin. `notify` `item` da `summarize` bilan birga ekranga chiqarish formatlashidan ham foydalanishini xohladik deylik: `notify` ta'rifida `item` `Display` ni ham, `Summary` ni ham implement qilishi shartligini ko'rsatamiz. Buni `+` sintaksisi yordamida qilish mumkin:
 
-```rust
+```rust,ignore
 pub fn notify(item: &(impl Summary + Display)) {
 ```
 
 `+` sintaksisi generic turlardagi trait boundlar bilan ham ishlaydi:
 
-```rust
+```rust,ignore
 pub fn notify<T: Summary + Display>(item: &T) {
 ```
 
@@ -234,13 +234,13 @@ Ikkita trait bound ko'rsatilgani bilan, `notify` tanasi `summarize` ni chaqira o
 
 Juda ko'p trait bound ishlatishning kamchiliklari bor. Har bir genericning o'z trait boundlari bor, shuning uchun bir nechta generic tur parametri bor funksiyalarda funksiya nomi bilan parametrlar ro'yxati orasida ko'p trait bound ma'lumoti bo'lishi va funksiya signaturasini o'qish qiyinlashishi mumkin. Shu sababli Rustda trait boundlarni funksiya signaturasidan keyin `where` bandi ichida ko'rsatadigan muqobil sintaksis bor. Shunday qilib, buni yozish o'rniga:
 
-```rust
+```rust,ignore
 fn some_function<T: Display + Clone, U: Clone + Debug>(t: &T, u: &U) -> i32 {
 ```
 
 `where` bandidan foydalanishimiz mumkin, mana bunday:
 
-```rust
+```rust,ignore
 fn some_function<T, U>(t: &T, u: &U) -> i32
 where
     T: Display + Clone,
@@ -254,7 +254,7 @@ Bu funksiyaning signaturasi tartibliroq: funksiya nomi, parametrlar ro'yxati va 
 
 Traitni implement qiladigan biror turdagi qiymatni qaytarish uchun `impl Trait` sintaksisini qaytarish o'rnida ham ishlatishimiz mumkin, bu yerda ko'rsatilganidek:
 
-```rust
+```rust,ignore
 fn returns_summarizable() -> impl Summary {
     SocialPost {
         username: String::from("horse_ebooks"),
@@ -275,7 +275,7 @@ Biroq `impl Trait` dan faqat bitta turni qaytarayotgan bo'lsangiz foydalanish mu
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn returns_summarizable(switch: bool) -> impl Summary {
     if switch {
         NewsArticle {
@@ -310,7 +310,7 @@ Generic tur parametrlaridan foydalanadigan `impl` blokida trait bound ishlatib, 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::fmt::Display;
 
 struct Pair<T> {
@@ -339,7 +339,7 @@ impl<T: Display + PartialOrd> Pair<T> {
 
 Boshqa traitni implement qiladigan istalgan tur uchun ham traitni shartli implement qilishimiz mumkin. Trait boundlarni qanoatlantiradigan istalgan tur uchun trait implementatsiyalari *blanket implementatsiyalar* (blanket implementations) deb ataladi va Rust standart kutubxonasida keng ishlatiladi. Masalan, standart kutubxona `ToString` traitini `Display` traitini implement qiladigan istalgan tur uchun implement qiladi. Standart kutubxonadagi `impl` bloki mana bu kodga o'xshaydi:
 
-```rust
+```rust,ignore
 impl<T: Display> ToString for T {
     // --snip--
 }

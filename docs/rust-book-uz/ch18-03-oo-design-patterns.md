@@ -27,7 +27,7 @@ Bir xil muammoni hal qilish uchun kodni tuzishning cheksiz usullari bor va ularn
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use blog::Post;
 
 fn main() {
@@ -60,7 +60,7 @@ Keyin `Post` holat obyektini saqlash uchun `state` nomli private maydonda `Optio
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct Post {
     state: Option<Box<dyn State>>,
     content: String,
@@ -94,7 +94,7 @@ Yangi `Post` yaratganimizda uning `state` maydoniga ichida `Box` bor `Some` qiym
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Post {
     // --snip--
     pub fn add_text(&mut self, text: &str) {
@@ -113,7 +113,7 @@ impl Post {
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Post {
     // --snip--
     pub fn content(&self) -> &str {
@@ -132,7 +132,7 @@ Keyin postni tekshirishni so'rash funksionalligini qo'shishimiz kerak, u postnin
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Post {
     // --snip--
     pub fn request_review(&mut self) {
@@ -185,7 +185,7 @@ Endi state patternning afzalliklarini ko'ra boshlaymiz: `Post` dagi `request_rev
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Post {
     // --snip--
     pub fn approve(&mut self) {
@@ -243,7 +243,7 @@ Endi `Post` dagi `content` metodini yangilashimiz kerak. `content` dan qaytarila
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 impl Post {
     // --snip--
     pub fn content(&self) -> &str {
@@ -265,7 +265,7 @@ Bu yerda `&Box<dyn State>` da `content` ni chaqirsak, `&` va `Box` ga deref coer
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 trait State {
     // --snip--
     fn content<'a>(&self, post: &'a Post) -> &'a str {
@@ -328,7 +328,7 @@ Boshqacha yutuq va kamchiliklarga ega bo'lish uchun state patternni qanday qayta
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let mut post = Post::new();
 
@@ -341,7 +341,7 @@ fn main() {
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct Post {
     content: String,
 }
@@ -381,7 +381,7 @@ Xo'sh, e'lon qilingan postni qanday olamiz? Qoralama post e'lon qilinishidan old
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl DraftPost {
     // --snip--
     pub fn request_review(self) -> PendingReviewPost {
@@ -412,7 +412,7 @@ Lekin `main` ga ham ba'zi kichik o'zgartirishlar kiritishimiz kerak. `request_re
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use blog::Post;
 
 fn main() {

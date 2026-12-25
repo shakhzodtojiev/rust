@@ -16,7 +16,7 @@ Avval 16-6-listingda kanal yaratamiz, lekin u bilan hech narsa qilmaymiz. E'tibo
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::sync::mpsc;
 
 fn main() {
@@ -99,7 +99,7 @@ Ownership qoidalari xabar yuborishda hal qiluvchi rol o'ynaydi, chunki ular xavf
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::sync::mpsc;
 use std::thread;
 
@@ -148,7 +148,7 @@ Concurrencydagi xatomiz kompilyatsiya vaqtidagi xatoga olib keldi. `send` funksi
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
@@ -199,7 +199,7 @@ Avvalroq `mpsc` *multiple producer, single consumer* qisqartmasi ekanini aytgan 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     // --snip--
 
     let (tx, rx) = mpsc::channel();

@@ -35,13 +35,13 @@ Endi `Kilometers` taxallusi `i32` ning *sinonimi*; 20-16-listingda yaratgan `Mil
 
 Tur sinonimlarining asosiy foydalanish holati takrorlanishni kamaytirish. Masalan, mana bunday uzun turimiz bo'lishi mumkin:
 
-```rust
+```rust,ignore
 Box<dyn Fn() + Send + 'static>
 ```
 
 Bu uzun turni kodning hamma joyida funksiya signaturalarida va tur annotatsiyalari sifatida yozish zerikarli va xatoga olib kelishi mumkin. 20-25-listingdagi kabi kod bilan to'la loyihani tasavvur qiling.
 
-```rust
+```rust,ignore
     let f: Box<dyn Fn() + Send + 'static> = Box::new(|| println!("hi"));
 
     fn takes_long_type(f: Box<dyn Fn() + Send + 'static>) {
@@ -57,7 +57,7 @@ Bu uzun turni kodning hamma joyida funksiya signaturalarida va tur annotatsiyala
 
 Tur taxallusi takrorlanishni kamaytirib, bu kod bilan ishlashni osonlashtiradi. 20-26-listingda uzun tur uchun `Thunk` nomli taxallus kiritdik va turdan foydalanilgan hamma joyni qisqaroq `Thunk` taxallusi bilan almashtira olamiz.
 
-```rust
+```rust,ignore
     type Thunk = Box<dyn Fn() + Send + 'static>;
 
     let f: Thunk = Box::new(|| println!("hi"));
@@ -77,7 +77,7 @@ Bu kodni o'qish va yozish ancha oson! Tur taxallusi uchun ma'noli nom tanlash ni
 
 Tur taxalluslari takrorlanishni kamaytirish uchun `Result<T, E>` turi bilan ham ko'p ishlatiladi. Standart kutubxonadagi `std::io` modulini ko'rib chiqing. I/O amallari amal bajarilmay qolgan vaziyatlarni qayta ishlash uchun ko'pincha `Result<T, E>` qaytaradi. Bu kutubxonada yuz berishi mumkin bo'lgan hamma I/O xatolarini ifodalaydigan `std::io::Error` structi bor. `std::io` dagi ko'p funksiyalar `E` o'rnida `std::io::Error` turgan `Result<T, E>` qaytaradi, masalan, `Write` traitidagi mana bu funksiyalar:
 
-```rust
+```rust,ignore
 use std::fmt;
 use std::io::Error;
 
@@ -92,13 +92,13 @@ pub trait Write {
 
 `Result<..., Error>` ko'p takrorlanadi. Shuning uchun `std::io` da mana bu tur taxallusi e'lon qilingan:
 
-```rust
+```rust,ignore
 type Result<T> = std::result::Result<T, std::io::Error>;
 ```
 
 Bu e'lon `std::io` modulida bo'lgani uchun, to'liq nomli `std::io::Result<T>` taxallusidan, ya'ni `E` o'rniga `std::io::Error` qo'yilgan `Result<T, E>` dan foydalana olamiz. `Write` traiti funksiyalarining signaturalari oxirida mana bunday ko'rinadi:
 
-```rust
+```rust,ignore
 pub trait Write {
     fn write(&mut self, buf: &[u8]) -> Result<usize>;
     fn flush(&mut self) -> Result<()>;
@@ -114,7 +114,7 @@ Tur taxallusi ikki jihatdan yordam beradi: kodni yozishni osonlashtiradi *va* bu
 
 Rustda `!` nomli maxsus tur bor, u turlar nazariyasida *bo'sh tur* (empty type) deb ataladi, chunki uning qiymatlari yo'q. Biz uni *never turi* deb atashni afzal ko'ramiz, chunki funksiya hech qachon qaytmaydigan bo'lsa, u qaytarish turi o'rnida turadi. Mana misol:
 
-```rust
+```rust,ignore
 fn bar() -> ! {
     // --snip--
 }
@@ -124,7 +124,7 @@ Bu kod “`bar` funksiyasi never qaytaradi” deb o'qiladi. Never qaytaradigan f
 
 Lekin hech qachon qiymat yaratib bo'lmaydigan turning nima foydasi bor? Son topish o'yinining qismi bo'lgan 2-5-listingdagi kodni eslang; uning bir qismini bu yerda, 20-27-listingda takrorladik.
 
-```rust
+```rust,ignore
         let guess: u32 = match guess.trim().parse() {
             Ok(num) => num,
             Err(_) => continue,
@@ -137,7 +137,7 @@ O'sha paytda bu koddagi ba'zi tafsilotlarni o'tkazib yuborgan edik. 6-bobning [�
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let guess = match guess.trim().parse() {
         Ok(_) => 5,
         Err(_) => "hello",
@@ -152,7 +152,7 @@ Bu xatti-harakatning rasmiy ta'rifi shunday: `!` turidagi ifodalarni boshqa ista
 
 Never turi `panic!` makrosi bilan ham foydali. Qiymat berish yoki panic qilish uchun `Option<T>` qiymatlarida chaqiradigan `unwrap` funksiyamizni eslang, uning ta'rifi mana bunday:
 
-```rust
+```rust,ignore
 impl<T> Option<T> {
     pub fn unwrap(self) -> T {
         match self {
@@ -167,7 +167,7 @@ Bu kodda 20-27-listingdagi `match` dagi kabi narsa sodir bo'ladi: Rust `val` nin
 
 Turi `!` bo'lgan oxirgi ifoda sikl:
 
-```rust
+```rust,ignore
     print!("forever ");
 
     loop {
@@ -187,7 +187,7 @@ Kitob davomida foydalanib kelayotgan `str` nomli o'lchami dinamik turning tafsil
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let s1: str = "Hello there!";
     let s2: str = "How's it going?";
 ```
@@ -200,7 +200,7 @@ Xo'sh, nima qilamiz? Bu holda javobni allaqachon bilasiz: `s1` va `s2` ning turi
 
 DSTlar bilan ishlash uchun Rustda turning o'lchami kompilyatsiya vaqtida ma'lum yoki ma'lum emasligini aniqlaydigan `Sized` traiti bor. Bu trait o'lchami kompilyatsiya vaqtida ma'lum bo'lgan hamma narsa uchun avtomatik implement qilinadi. Bundan tashqari, Rust har bir generic funksiyaga yashirin tarzda `Sized` boundini qo'shadi. Ya'ni mana bunday generic funksiya ta'rifiga:
 
-```rust
+```rust,ignore
 fn generic<T>(t: T) {
     // --snip--
 }
@@ -208,7 +208,7 @@ fn generic<T>(t: T) {
 
 aslida go'yo mana buni yozgandek qaraladi:
 
-```rust
+```rust,ignore
 fn generic<T: Sized>(t: T) {
     // --snip--
 }
@@ -216,7 +216,7 @@ fn generic<T: Sized>(t: T) {
 
 Standart holatda generic funksiyalar faqat o'lchami kompilyatsiya vaqtida ma'lum bo'lgan turlar bilan ishlaydi. Biroq bu cheklovni yumshatish uchun mana bu maxsus sintaksisdan foydalanishingiz mumkin:
 
-```rust
+```rust,ignore
 fn generic<T: ?Sized>(t: &T) {
     // --snip--
 }

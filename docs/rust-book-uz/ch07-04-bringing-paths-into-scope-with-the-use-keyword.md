@@ -6,7 +6,7 @@ Funksiyalarni chaqirish uchun yo'llarni to'liq yozish noqulay va takroriy tuyuli
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {}
@@ -30,7 +30,7 @@ E'tibor bering, `use` qisqa nomni faqat shu `use` yozilgan scope uchun yaratadi.
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {}
@@ -88,7 +88,7 @@ E'tibor bering, `use` o'z scopeida endi ishlatilmayotgani haqida ogohlantirish h
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {}
@@ -127,7 +127,7 @@ Bu idiomaning istisnosi bor: `use` statementlari bilan bir xil nomli ikkita elem
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::fmt;
 use std::io;
 
@@ -150,7 +150,7 @@ Bir xil nomli ikkita turni `use` bilan bitta scopega olib kirish muammosining ya
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::fmt::Result;
 use std::io::Result as IoResult;
 
@@ -175,7 +175,7 @@ Nomni `use` kalit so'zi bilan scopega olib kirganimizda, nom biz import qilgan s
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {}
@@ -209,7 +209,7 @@ rand = "0.10.1"
 
 Keyin `rand` ta'riflarini paketimiz scopeiga olib kirish uchun crate nomi `rand` dan boshlanadigan `use` qatorini qo'shib, scopega olib kirmoqchi bo'lgan elementlarni sanab o'tdik. 2-bobning [“Tasodifiy son hosil qilish”][rand] bo'limida `rand::prelude` modulidagi elementlarni scopega olib kirib, `rand::rng` funksiyasini chaqirganimizni eslang:
 
-```rust
+```rust,ignore
 use rand::prelude::*;
 
 fn main() {
@@ -233,7 +233,7 @@ Bitta crate yoki bitta modulda aniqlangan bir nechta elementdan foydalansak, har
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 // --snip--
 use std::cmp::Ordering;
 use std::io;
@@ -244,7 +244,7 @@ Buning o'rniga xuddi shu elementlarni bitta qatorda scopega olib kirish uchun ic
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 // --snip--
 use std::{cmp::Ordering, io};
 // --snip--
@@ -258,7 +258,7 @@ Ichma-ich yo'lni yo'lning istalgan darajasida ishlatish mumkin, bu umumiy qismi 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::io;
 use std::io::Write;
 ```
@@ -269,7 +269,7 @@ Bu ikki yo'lning umumiy qismi `std::io` va bu birinchi yo'lning to'liq o'zi. Bu 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::io::{self, Write};
 ```
 

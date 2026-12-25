@@ -122,7 +122,7 @@ Ko'pincha mavjud ikkita stringni birlashtirmoqchi bo'lasiz. Buning bir usuli 8-1
 
 `s3` stringida `Hello, world!` bo'ladi. Qo'shishdan keyin `s1` nega endi yaroqli emasligi va nega `s2` ga reference ishlatganimiz `+` operatoridan foydalanganda chaqiriladigan metodning signaturasi bilan bog'liq. `+` operatori `add` metodidan foydalanadi, uning signaturasi taxminan quyidagicha:
 
-```rust
+```rust,ignore
 fn add(self, s: &str) -> String {
 ```
 
@@ -162,7 +162,7 @@ Ko'plab boshqa dasturlash tillarida stringdagi alohida belgilarga indeks orqali 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let s1 = String::from("hi");
     let h = s1[0];
 ```
@@ -216,7 +216,7 @@ Sizdan bu string qancha uzunligini so'rashsa, 12 deyishingiz mumkin. Aslida Rust
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 let hello = "Здравствуйте";
 let answer = &hello[0];
 ```

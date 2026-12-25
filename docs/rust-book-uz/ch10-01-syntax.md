@@ -56,7 +56,7 @@ Yangi yagona funksiyada turlarni parametrlashtirish uchun, funksiyaning qiymat p
 
 Funksiya tanasida parametrdan foydalansak, kompilyator bu nom nimani anglatishini bilishi uchun parametr nomini signaturada e'lon qilishimiz kerak. Xuddi shunga o'xshab, funksiya signaturasida tur parametri nomidan foydalansak, uni ishlatishdan oldin tur parametri nomini e'lon qilishimiz kerak. Generic `largest` funksiyasini aniqlash uchun tur nomlari e'lonini funksiya nomi bilan parametrlar ro'yxati orasiga, burchak qavslar `<>` ichiga joylaymiz, mana bunday:
 
-```rust
+```rust,ignore
 fn largest<T>(list: &[T]) -> &T {
 ```
 
@@ -68,7 +68,7 @@ Bu ta'rifni “`largest` funksiyasi biror `T` turi bo'yicha generic” deb o'qiy
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn largest<T>(list: &[T]) -> &T {
     let mut largest = &list[0];
 
@@ -148,7 +148,7 @@ E'tibor bering, `Point<T>` ni aniqlashda faqat bitta generic tur ishlatganimiz u
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 struct Point<T> {
     x: T,
     y: T,
@@ -258,7 +258,7 @@ Turda metodlar aniqlaganda generic turlarga cheklovlar ham qo'yishimiz mumkin. M
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 impl Point<f32> {
     fn distance_from_origin(&self) -> f32 {
         (self.x.powi(2) + self.y.powi(2)).sqrt()

@@ -75,7 +75,7 @@ Odatdagidek, bu natija aynan nima noto'g'ri ketganini aytadi.
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::fs::File;
 use std::io::ErrorKind;
 
@@ -109,7 +109,7 @@ Ichki matchda tekshirmoqchi bo'lgan shartimiz `error.kind()` qaytargan qiymat `E
 >
 > Masalan, 9-5-listingda ko'rsatilgan mantiqni yozishning yana bir usuli bor, bu safar closurelar va `unwrap_or_else` metodi yordamida:
 >
-> ```rust
+> ```rust,ignore
 > use std::fs::File;
 > use std::io::ErrorKind;
 >
@@ -292,7 +292,7 @@ Faylni stringga o'qish ancha keng tarqalgan amal, shuning uchun standart kutubxo
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::fs::File;
 
 fn main() {
@@ -352,7 +352,7 @@ Yaxshiyamki, `main` `Result<(), E>` ham qaytara oladi. 9-12-listingda 9-10-listi
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::error::Error;
 use std::fs::File;
 

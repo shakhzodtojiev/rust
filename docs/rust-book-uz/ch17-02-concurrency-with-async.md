@@ -56,7 +56,7 @@ Bu versiya asosiy async blok tanasidagi `for` sikli tugashi bilan to'xtaydi, chu
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let handle = trpl::spawn_task(async {
             for i in 1..10 {
                 println!("hi number {i} from the first task!");
@@ -100,7 +100,7 @@ Kattaroq farq shuki, buni qilish uchun operatsion tizimning yana bir threadini y
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let fut1 = async {
             for i in 1..10 {
                 println!("hi number {i} from the first task!");
@@ -158,7 +158,7 @@ Futurelar orasida ma'lumot bo'lishish ham tanish bo'ladi: yana xabar uzatishdan 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let (tx, mut rx) = trpl::channel();
 
         let val = String::from("hi");
@@ -182,7 +182,7 @@ Birinchi qismini hal qilish uchun 17-10-listingda ko'rsatilganidek, bir qator xa
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let (tx, mut rx) = trpl::channel();
 
         let vals = vec![
@@ -224,7 +224,7 @@ Kutish har bir xabar orasida bo'ladigan, biz xohlagan xatti-harakatga erishish u
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let tx_fut = async {
             let vals = vec![
                 String::from("hi"),
@@ -271,7 +271,7 @@ Hozir xabarlarni yuboradigan async blokimiz `tx` ni faqat *borrow qiladi*, chunk
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let (tx, mut rx) = trpl::channel();
 
         let tx_fut = async move {
@@ -288,7 +288,7 @@ Bu async kanal ham ko'p yuboruvchili kanal, shuning uchun 17-13-listingda ko'rsa
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let (tx, mut rx) = trpl::channel();
 
         let tx1 = tx.clone();

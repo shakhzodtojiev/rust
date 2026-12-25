@@ -30,7 +30,7 @@ Misol tariqasida, 11-10-listingda parametrining qiymatini chiqaradigan va 10 qay
 
 <img src="img/ferris/panics.svg" width="50" alt="Ferris"> *Bu kod panic qiladi!*
 
-```rust
+```rust,ignore
 fn prints_and_returns_10(a: i32) -> i32 {
     println!("I got the value {a}");
     10
@@ -147,7 +147,7 @@ Testlarning bir qismini qanday ishga tushirishni ko'rsatish uchun, 11-11-listing
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add_two(a: u64) -> u64 {
     a + 2
 }
@@ -247,7 +247,7 @@ Ba'zan bir nechta maxsus test bajarilishi juda ko'p vaqt olishi mumkin, shuning 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 #[cfg(test)]
 mod tests {
     use super::*;

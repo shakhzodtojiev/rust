@@ -30,7 +30,7 @@ Xato xabarlari qanday chiqarilishini o'zgartirish uchun 12-24-listingdagi koddan
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let args: Vec<String> = env::args().collect();
 

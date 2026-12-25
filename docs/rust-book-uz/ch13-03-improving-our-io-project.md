@@ -8,7 +8,7 @@ Iteratorlar haqidagi bu yangi bilim bilan 12-bobdagi I/O loyihasini yaxshilashim
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 impl Config {
     fn build(args: &[String]) -> Result<Config, &'static str> {
         if args.len() < 3 {
@@ -45,7 +45,7 @@ I/O loyihangizning *src/main.rs* faylini oching, u quyidagicha ko'rinishi kerak:
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let args: Vec<String> = env::args().collect();
 
@@ -64,7 +64,7 @@ Avval 12-24-listingdagi `main` funksiyasining boshini 13-18-listingdagi kodga o'
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let config = Config::build(env::args()).unwrap_or_else(|err| {
         eprintln!("Problem parsing arguments: {err}");
@@ -85,7 +85,7 @@ Keyin `Config::build` ta'rifini yangilashimiz kerak. `Config::build` signaturasi
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 impl Config {
     fn build(
         mut args: impl Iterator<Item = String>,
@@ -107,7 +107,7 @@ Keyin `Config::build` tanasini tuzatamiz. `args` `Iterator` traitini implement q
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 impl Config {
     fn build(
         mut args: impl Iterator<Item = String>,
@@ -145,7 +145,7 @@ I/O loyihamizning `search` funksiyasida ham iteratorlardan foydalanishimiz mumki
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     let mut results = Vec::new();
 
@@ -165,7 +165,7 @@ Iterator adapteri metodlari yordamida bu kodni ixchamroq yozishimiz mumkin. Bu o
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     contents
         .lines()

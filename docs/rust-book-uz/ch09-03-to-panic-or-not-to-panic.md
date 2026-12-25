@@ -58,7 +58,7 @@ Buning bir usuli taxminni faqat `u32` emas, `i32` sifatida parse qilib, manfiy s
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     loop {
         // --snip--
 

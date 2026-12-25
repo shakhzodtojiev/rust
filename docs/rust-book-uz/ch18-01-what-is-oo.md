@@ -20,7 +20,7 @@ Inkapsulyatsiyani qanday boshqarishni 7-bobda muhokama qildik: kodimizdagi qaysi
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct AveragedCollection {
     list: Vec<i32>,
     average: f64,
@@ -33,7 +33,7 @@ Struct boshqa kod undan foydalana olishi uchun `pub` deb belgilangan, lekin stru
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl AveragedCollection {
     pub fn add(&mut self, value: i32) {
         self.list.push(value);

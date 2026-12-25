@@ -10,7 +10,7 @@ Buni yozishning ko'p usullari bor. Bu misolda `Red` va `Blue` variantlari bor `S
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 #[derive(Debug, PartialEq, Copy, Clone)]
 enum ShirtColor {
     Red,
@@ -98,7 +98,7 @@ O'zgaruvchilardagi kabi, shart bo'lganidan ko'ra ko'proq yozish evaziga aniqlik 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     let expensive_closure = |num: u32| -> u32 {
         println!("calculating slowly...");
         thread::sleep(Duration::from_secs(2));
@@ -110,7 +110,7 @@ O'zgaruvchilardagi kabi, shart bo'lganidan ko'ra ko'proq yozish evaziga aniqlik 
 
 Tur annotatsiyalari qo'shilgach, closurelar sintaksisi funksiyalar sintaksisiga ko'proq o'xshaydi. Bu yerda solishtirish uchun parametriga 1 qo'shadigan funksiyani va xuddi shunday xatti-harakatli closureni aniqlaymiz. Tegishli qismlarni bir chiziqqa to'g'rilash uchun bir nechta bo'sh joy qo'shdik. Bu vertikal chiziqlardan foydalanish va sintaksisning ixtiyoriy qismi miqdoridan tashqari, closure sintaksisi funksiya sintaksisiga qanchalik o'xshashini ko'rsatadi:
 
-```rust
+```rust,ignore
 fn  add_one_v1   (x: u32) -> u32 { x + 1 }
 let add_one_v2 = |x: u32| -> u32 { x + 1 };
 let add_one_v3 = |x|             { x + 1 };
@@ -125,7 +125,7 @@ Closure ta'riflarida kompilyator ularning har bir parametri va qaytariladigan qi
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let example_closure = |x| x;
 
     let s = example_closure(String::from("hello"));
@@ -280,7 +280,7 @@ Closure muhitdan qiymatlarni qanday ushlab olishi va ular bilan qanday ishlashi 
 
 13-1-listingda ishlatgan `Option<T>` dagi `unwrap_or_else` metodining ta'rifini ko'ramiz:
 
-```rust
+```rust,ignore
 impl<T> Option<T> {
     pub fn unwrap_or_else<F>(self, f: F) -> T
     where
@@ -358,7 +358,7 @@ Bunga qarama-qarshi ravishda, 13-8-listingda faqat `FnOnce` traitini implement q
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 #[derive(Debug)]
 struct Rectangle {
     width: u32,

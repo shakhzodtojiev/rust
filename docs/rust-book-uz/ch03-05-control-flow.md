@@ -40,7 +40,7 @@ condition was true
 
 Nima bo'lishini ko'rish uchun `number` ning qiymatini shart `false` bo'ladigan qiymatga o'zgartirib ko'ramiz:
 
-```rust
+```rust,ignore
     let number = 7;
 ```
 
@@ -60,7 +60,7 @@ Yana shuni aytish kerakki, bu koddagi shart `bool` bo'lishi *shart*. Shart `bool
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let number = 3;
 
@@ -170,7 +170,7 @@ Eslang, kod bloklari ulardagi oxirgi ifodaga hisoblanadi, sonlarning o'zi ham if
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let condition = true;
 
@@ -213,7 +213,7 @@ Misol uchun, *loops* papkangizdagi *src/main.rs* faylini quyidagicha o'zgartirin
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     loop {
         println!("again!");

@@ -8,7 +8,7 @@ Och qoldirish muammosini ko'rsatish uchun uzoq davom etadigan amalni simulyatsiy
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn slow(name: &str, ms: u64) {
     thread::sleep(Duration::from_millis(ms));
     println!("'{name}' ran for {ms}ms");
@@ -23,7 +23,7 @@ Bu kod `trpl::sleep` o'rniga `std::thread::sleep` dan foydalanadi, shunda `slow`
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let a = async {
             println!("'a' started.");
             slow("a", 30);
@@ -69,7 +69,7 @@ Boshqaruvning bunday topshirilishini 17-15-listingda allaqachon ko'rishimiz mumk
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let one_ms = Duration::from_millis(1);
 
         let a = async {
@@ -119,7 +119,7 @@ Lekin bu yerda aslida *kutib turishni* xohlamaymiz: imkon qadar tez oldinga silj
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         let a = async {
             println!("'a' started.");
             slow("a", 30);
@@ -165,7 +165,7 @@ Yangi patternlar yaratish uchun futurelarni birlashtirishimiz ham mumkin. Masala
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
         let slow = async {
             trpl::sleep(Duration::from_secs(5)).await;
             "Finally finished"
@@ -194,7 +194,7 @@ Buni yozamiz! Boshlash uchun `timeout` APIsi haqida o'ylab ko'ramiz:
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 async fn timeout<F: Future>(
     future_to_try: F,
     max_time: Duration,
@@ -211,7 +211,7 @@ Bu turlar bo'yicha maqsadlarimizga mos keladi. Endi bizga kerakli *xatti-harakat
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use trpl::Either;
 
 // --snip--

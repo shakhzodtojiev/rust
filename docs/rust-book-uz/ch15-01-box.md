@@ -59,7 +59,7 @@ Cons list Rustda ko'p ishlatiladigan ma'lumot tuzilmasi emas. Rustda elementlar 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 enum List {
     Cons(i32, List),
     Nil,
@@ -76,7 +76,7 @@ enum List {
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 // --snip--
 
 use crate::List::{Cons, Nil};

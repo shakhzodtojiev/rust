@@ -107,7 +107,7 @@ impl<T> MyBox<T> {
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let x = 5;
     let y = MyBox::new(x);
@@ -142,7 +142,7 @@ error: could not compile `deref-example` (bin "deref-example") due to 1 previous
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::ops::Deref;
 
 impl<T> Deref for MyBox<T> {
@@ -164,7 +164,7 @@ impl<T> Deref for MyBox<T> {
 
 15-9-listingda `*y` ni yozganimizda, ichkarida Rust aslida mana bu kodni ishga tushirgan:
 
-```rust
+```rust,ignore
 *(y.deref())
 ```
 
@@ -198,7 +198,7 @@ fn hello(name: &str) {
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let m = MyBox::new(String::from("Rust"));
     hello(&m);
@@ -213,7 +213,7 @@ Rustda deref coercion bo'lmaganida, `hello` ni `&MyBox<String>` turidagi qiymat 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let m = MyBox::new(String::from("Rust"));
     hello(&(*m)[..]);

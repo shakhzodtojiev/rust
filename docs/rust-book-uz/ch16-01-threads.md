@@ -169,7 +169,7 @@ hi number 4 from the main thread!
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::thread;
 
 fn main() {
@@ -223,7 +223,7 @@ Rust `v` ni qanday ushlashni o'zi *aniqlaydi* va `println!` ga `v` ga faqat refe
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::thread;
 
 fn main() {

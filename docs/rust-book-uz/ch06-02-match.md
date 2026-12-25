@@ -38,7 +38,7 @@ Har bir tarmoq bilan bog'langan kod ifoda hisoblanadi va mos kelgan tarmoqdagi i
 
 Match tarmog'ining kodi qisqa bo'lsa, odatda jingalak qavslar ishlatmaymiz, masalan, 6-3-listingda har bir tarmoq shunchaki qiymat qaytaradi. Match tarmog'ida bir necha qator kod bajarmoqchi bo'lsangiz, jingalak qavslar ishlatishingiz shart, bunda tarmoqdan keyingi vergul ixtiyoriy bo'ladi. Masalan, quyidagi kod metod har safar `Coin::Penny` bilan chaqirilganda “Lucky penny!” deb chiqaradi, lekin baribir blokning oxirgi qiymati `1` ni qaytaradi:
 
-```rust
+```rust,ignore
 fn value_in_cents(coin: Coin) -> u8 {
     match coin {
         Coin::Penny => {
@@ -82,7 +82,7 @@ Tasavvur qilaylik, do'stimiz 50 ta shtatning hamma 25 sentliklarini yig'moqchi. 
 
 Bu kodning match ifodasida `Coin::Quarter` variantining qiymatlariga mos keladigan patternga `state` nomli o'zgaruvchi qo'shamiz. `Coin::Quarter` mos kelganda, `state` o'zgaruvchisi o'sha 25 sentlikning shtati qiymatiga bog'lanadi. Keyin `state` dan shu tarmoq kodida foydalana olamiz, mana bunday:
 
-```rust
+```rust,ignore
 fn value_in_cents(coin: Coin) -> u8 {
     match coin {
         Coin::Penny => 1,
@@ -123,13 +123,13 @@ Aytaylik, `Option<i32>` oladigan va ichida qiymat bo'lsa, o'sha qiymatga 1 qo'sh
 
 `plus_one` ning birinchi bajarilishini batafsilroq ko'rib chiqamiz. `plus_one(five)` ni chaqirganimizda, `plus_one` tanasidagi `x` o'zgaruvchisi `Some(5)` qiymatini oladi. Keyin uni har bir match tarmog'i bilan solishtiramiz:
 
-```rust
+```rust,ignore
             None => None,
 ```
 
 `Some(5)` qiymati `None` patterniga mos kelmaydi, shuning uchun keyingi tarmoqqa o'tamiz:
 
-```rust
+```rust,ignore
             Some(i) => Some(i + 1),
 ```
 
@@ -137,7 +137,7 @@ Aytaylik, `Option<i32>` oladigan va ichida qiymat bo'lsa, o'sha qiymatga 1 qo'sh
 
 Endi 6-5-listingdagi `plus_one` ning ikkinchi chaqiruvini ko'raylik, bunda `x` `None` ga teng. `match` ga kirib, birinchi tarmoq bilan solishtiramiz:
 
-```rust
+```rust,ignore
             None => None,
 ```
 
@@ -151,7 +151,7 @@ Mos keldi! Qo'shadigan qiymat yo'q, shuning uchun dastur to'xtaydi va `=>` ning 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     fn plus_one(x: Option<i32>) -> Option<i32> {
         match x {
             Some(i) => Some(i + 1),

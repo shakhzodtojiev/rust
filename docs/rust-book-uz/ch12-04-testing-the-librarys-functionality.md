@@ -21,7 +21,7 @@ Fayl tarkibidan qidiruv stringini haqiqatda qidiradigan va qidiruvga mos qatorla
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 // --snip--
 
 #[cfg(test)]
@@ -49,7 +49,7 @@ Bu testni ishga tushirsak, u hozircha yiqiladi, chunki `unimplemented!` makrosi 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     vec![]
 }
@@ -106,7 +106,7 @@ Rustda stringlarni qatorma-qator aylanib chiqish uchun foydali metod bor, u qula
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
         // line bilan biror ish qilamiz
@@ -126,7 +126,7 @@ Keyin joriy qatorda qidiruv stringimiz bor-yo'qligini tekshiramiz. Yaxshiyamki, 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
         if line.contains(query) {
@@ -146,7 +146,7 @@ Bu funksiyani tugatish uchun qaytarmoqchi bo'lgan mos qatorlarni saqlash usuli k
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     let mut results = Vec::new();
 

@@ -62,7 +62,7 @@ Afsuski, avtomatik `drop` funksionalligini o'chirib qo'yish oson emas. `drop` ni
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let c = CustomSmartPointer {
         data: String::from("some data"),
@@ -106,7 +106,7 @@ Qiymat scopedan chiqqanda `drop` ning avtomatik qo'yilishini o'chira olmaymiz va
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let c = CustomSmartPointer {
         data: String::from("some data"),

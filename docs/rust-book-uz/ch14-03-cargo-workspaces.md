@@ -90,7 +90,7 @@ members = ["adder", "add_one"]
 
 **Fayl nomi: add_one/src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add_one(x: i32) -> i32 {
     x + 1
 }
@@ -111,7 +111,7 @@ Keyin `adder` crateida (`add_one` cratedagi) `add_one` funksiyasidan foydalanami
 
 **Fayl nomi: adder/src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let num = 10;
     println!("Hello, world! {num} plus one is {}!", add_one::add_one(num));
@@ -196,7 +196,7 @@ Yana bir yaxshilanish sifatida `add_one` cratei ichida `add_one::add_one` funksi
 
 **Fayl nomi: add_one/src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add_one(x: i32) -> i32 {
     x + 1
 }

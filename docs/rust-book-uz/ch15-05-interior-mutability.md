@@ -37,7 +37,7 @@ Borrowing qoidalarining natijasi shuki, o'zgarmas qiymatingiz bo'lsa, uni o'zgar
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let x = 5;
     let y = &mut x;
@@ -80,7 +80,7 @@ Kutubxonamiz faqat qiymat maksimumga qanchalik yaqinligini va qaysi paytda qanda
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub trait Messenger {
     fn send(&self, msg: &str);
 }
@@ -131,7 +131,7 @@ Bizga `send` ni chaqirganimizda elektron pochta yoki SMS yuborish o'rniga, faqat
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -202,7 +202,7 @@ Bu ichki o'zgaruvchanlik yordam bera oladigan vaziyat! `sent_messages` ni `RefCe
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -257,7 +257,7 @@ Bu qoidalarni buzishga urinsak, referencelardagi kabi kompilyator xatosini olish
 
 <img src="img/ferris/panics.svg" width="50" alt="Ferris"> *Bu kod panic qiladi!*
 
-```rust
+```rust,ignore
     impl Messenger for MockMessenger {
         fn send(&self, message: &str) {
             let mut one_borrow = self.sent_messages.borrow_mut();

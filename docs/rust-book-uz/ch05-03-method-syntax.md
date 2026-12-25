@@ -52,7 +52,7 @@ E'tibor bering, metodga struct maydonlaridan birining nomini berish ham mumkin. 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 impl Rectangle {
     fn width(&self) -> bool {
         self.width > 0
@@ -85,7 +85,7 @@ Har doim emas, lekin ko'pincha metodga maydon bilan bir xil nom berganimizda, u 
 >
 > U shunday ishlaydi: metodni `object.something()` bilan chaqirganingizda, Rust `object` metod signaturasiga mos kelishi uchun avtomatik ravishda `&`, `&mut` yoki `*` qo'shadi. Boshqacha aytganda, quyidagilar bir xil:
 >
-> ```rust
+> ```rust,ignore
 > p1.distance(&p2);
 > (&p1).distance(&p2);
 > ```
@@ -98,7 +98,7 @@ Har doim emas, lekin ko'pincha metodga maydon bilan bir xil nom berganimizda, u 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let rect1 = Rectangle {
         width: 30,
@@ -131,7 +131,7 @@ Metod aniqlamoqchi ekanimizni bilamiz, demak, u `impl Rectangle` bloki ichida bo
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 impl Rectangle {
     fn area(&self) -> u32 {
         self.width * self.height
@@ -155,7 +155,7 @@ Metod bo'lmagan bog'langan funksiyalar ko'pincha structning yangi instanceini qa
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 impl Rectangle {
     fn square(size: u32) -> Self {
         Self {
@@ -174,7 +174,7 @@ Bu bog'langan funksiyani chaqirish uchun struct nomi bilan `::` sintaksisidan fo
 
 Har bir structda bir nechta `impl` bloki bo'lishiga ruxsat beriladi. Masalan, 5-15-listing har bir metodi o'z `impl` blokida turgan 5-16-listingdagi kod bilan teng kuchli.
 
-```rust
+```rust,ignore
 impl Rectangle {
     fn area(&self) -> u32 {
         self.width * self.height

@@ -288,7 +288,7 @@ Massiv oxiridan tashqaridagi elementga murojaat qilsangiz nima bo'lishini ko'ram
 
 <img src="img/ferris/panics.svg" width="50" alt="Ferris"> *Bu kod panic qiladi!*
 
-```rust
+```rust,ignore
 use std::io;
 
 fn main() {

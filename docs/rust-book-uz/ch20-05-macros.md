@@ -40,7 +40,7 @@ let v: Vec<u32> = vec![1, 2, 3];
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 #[macro_export]
 macro_rules! vec {
     ( $( $x:expr ),* ) => {
@@ -75,7 +75,7 @@ Bu makroni `vec![1, 2, 3];` bilan chaqirganimizda, `$x` patterni uchta ifoda, ya
 
 Endi shu tarmoq bilan bog'liq kod tanasidagi patternni ko'rib chiqamiz: `$()*` ichidagi `temp_vec.push()` patterndagi `$()` ga mos keladigan har bir qism uchun, pattern necha marta mos kelishiga qarab, nol yoki undan ko'p marta hosil qilinadi. `$x` o'rniga mos kelgan har bir ifoda qo'yiladi. Bu makroni `vec![1, 2, 3];` bilan chaqirganimizda, shu makro chaqiruvi o'rniga hosil qilinadigan kod mana bunday bo'ladi:
 
-```rust
+```rust,ignore
 {
     let mut temp_vec = Vec::new();
     temp_vec.push(1);
@@ -97,7 +97,7 @@ Protsedurali makrolar yaratganda ularning ta'riflari maxsus crate turiga ega o'z
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use proc_macro::TokenStream;
 
 #[some_attribute]
@@ -121,7 +121,7 @@ Protsedurali makrolarning har xil turlarini ko'rib chiqamiz. Maxsus `derive` mak
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use hello_macro::HelloMacro;
 use hello_macro_derive::HelloMacro;
 
@@ -145,7 +145,7 @@ Keyin 20-38-listingda `HelloMacro` traitini va uning bog'langan funksiyasini ani
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub trait HelloMacro {
     fn hello_macro();
 }
@@ -157,7 +157,7 @@ Trait va uning funksiyasi tayyor. Shu bosqichda crateimiz foydalanuvchisi kerakl
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use hello_macro::HelloMacro;
 
 struct Pancakes;
@@ -206,7 +206,7 @@ Protsedurali makroni aniqlashni boshlash uchun 20-40-listingdagi kodni `hello_ma
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use proc_macro::TokenStream;
 use quote::quote;
 
@@ -233,7 +233,7 @@ Uchta yangi crate kiritdik: `proc_macro`, [`syn`][syn] va [`quote`][quote]. `pro
 
 `hello_macro_derive` funksiyasi avval `input` ni `TokenStream` dan ma'lumot tuzilmasiga aylantiradi, keyin bu tuzilmani talqin qilib, uning ustida amallar bajara olamiz. `syn` aynan shu yerda kerak bo'ladi. `syn` dagi `parse` funksiyasi `TokenStream` oladi va parse qilingan Rust kodini ifodalaydigan `DeriveInput` structini qaytaradi. 20-41-listingda `struct Pancakes;` stringini parse qilib oladigan `DeriveInput` structimizning tegishli qismlari ko'rsatilgan.
 
-```rust
+```rust,ignore
 DeriveInput {
     // --snip--
 
@@ -265,7 +265,7 @@ Endi annotatsiya qilingan Rust kodini `TokenStream` dan `DeriveInput` instanceig
 
 **Fayl nomi: hello_macro_derive/src/lib.rs**
 
-```rust
+```rust,ignore
 fn impl_hello_macro(ast: &syn::DeriveInput) -> TokenStream {
     let name = &ast.ident;
     let generated = quote! {
@@ -307,14 +307,14 @@ Keyin protsedurali makrolarning boshqa turlari maxsus `derive` makrolaridan qand
 
 Atributga o'xshash makrolar maxsus `derive` makrolariga o'xshaydi, lekin `derive` atributi uchun kod hosil qilish o'rniga, ular yangi atributlar yaratish imkonini beradi. Ular yana moslashuvchanroq ham: `derive` faqat structlar va enumlar uchun ishlaydi; atributlarni esa boshqa elementlarga, masalan, funksiyalarga ham qo'llash mumkin. Atributga o'xshash makrodan foydalanishga misol keltiramiz. Veb-ilova freymvorkidan foydalanganda funksiyalarni annotatsiya qiladigan `route` nomli atributingiz bor, deylik:
 
-```rust
+```rust,ignore
 #[route(GET, "/")]
 fn index() {
 ```
 
 Bu `#[route]` atributini freymvork protsedurali makro sifatida aniqlagan bo'lardi. Makroni aniqlaydigan funksiyaning signaturasi mana bunday ko'rinardi:
 
-```rust
+```rust,ignore
 #[proc_macro_attribute]
 pub fn route(attr: TokenStream, item: TokenStream) -> TokenStream {
 ```
@@ -327,13 +327,13 @@ Boshqa jihatlardan atributga o'xshash makrolar maxsus `derive` makrolari bilan b
 
 Funksiyaga o'xshash makrolar funksiya chaqiruviga o'xshaydigan makrolarni aniqlaydi. `macro_rules!` makrolari kabi, ular funksiyalardan moslashuvchanroq; masalan, ular noma'lum sondagi argumentlarni olishi mumkin. Biroq `macro_rules!` makrolarini faqat avvalroq [“Umumiy metadasturlash uchun deklarativ makrolar”][decl] bo'limida muhokama qilgan matchga o'xshash sintaksis yordamida aniqlash mumkin. Funksiyaga o'xshash makrolar `TokenStream` parametrini oladi va ularning ta'rifi, protsedurali makrolarning boshqa ikki turi kabi, shu `TokenStream` ni Rust kodi yordamida o'zgartiradi. Funksiyaga o'xshash makroga misol mana bunday chaqirilishi mumkin bo'lgan `sql!` makrosi:
 
-```rust
+```rust,ignore
 let sql = sql!(SELECT * FROM posts WHERE id=1);
 ```
 
 Bu makro ichidagi SQL so'rovini parse qilib, uning sintaktik to'g'riligini tekshirardi, bu `macro_rules!` makrosi qila oladigan ishdan ancha murakkabroq. `sql!` makrosi mana bunday aniqlangan bo'lardi:
 
-```rust
+```rust,ignore
 #[proc_macro]
 pub fn sql(input: TokenStream) -> TokenStream {
 ```

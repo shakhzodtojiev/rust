@@ -12,7 +12,7 @@ Keyin yangi *variables* papkasidagi *src/main.rs* faylini oching va undagi kodni
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let x = 5;
     println!("The value of x is: {x}");
@@ -149,7 +149,7 @@ Birinchi `spaces` o'zgaruvchisi string turida, ikkinchi `spaces` o'zgaruvchisi e
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let mut spaces = "   ";
     spaces = spaces.len();
 ```

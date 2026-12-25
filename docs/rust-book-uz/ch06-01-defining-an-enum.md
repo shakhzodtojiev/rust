@@ -23,20 +23,20 @@ enum IpAddrKind {
 
 `IpAddrKind` ning ikkala variantining instancelarini quyidagicha yarata olamiz:
 
-```rust
+```rust,ignore
     let four = IpAddrKind::V4;
     let six = IpAddrKind::V6;
 ```
 
 E'tibor bering, enum variantlari uning identifikatori nomlar fazosida turadi va ikkisini ajratish uchun qo'sh ikki nuqta ishlatamiz. Bu foydali, chunki endi `IpAddrKind::V4` va `IpAddrKind::V6` qiymatlarining ikkalasi ham bir xil turda: `IpAddrKind`. Masalan, istalgan `IpAddrKind` ni oladigan funksiya aniqlashimiz mumkin:
 
-```rust
+```rust,ignore
 fn route(ip_kind: IpAddrKind) {}
 ```
 
 Va bu funksiyani istalgan variant bilan chaqira olamiz:
 
-```rust
+```rust,ignore
     route(IpAddrKind::V4);
     route(IpAddrKind::V6);
 ```
@@ -154,7 +154,7 @@ Lekin har biri o'z turiga ega bo'lgan turli structlardan foydalansak, bu xabar t
 
 Enumlar va structlar orasida yana bir o'xshashlik bor: `impl` yordamida structlarda metod aniqlay olganimiz kabi, enumlarda ham metod aniqlay olamiz. `Message` enumimizda aniqlashimiz mumkin bo'lgan `call` nomli metod:
 
-```rust
+```rust,ignore
     impl Message {
         fn call(&self) {
             // metod tanasi shu yerda aniqlanadi
@@ -213,7 +213,7 @@ Qisqasi, `Option<T>` va `T` (bu yerda `T` istalgan tur bo'lishi mumkin) har xil 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let x: i8 = 5;
     let y: Option<i8> = Some(5);
 

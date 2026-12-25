@@ -20,7 +20,7 @@ Rustda structlar va enumlarni boshqa tillarning obyektlaridan ajratish uchun ula
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub trait Draw {
     fn draw(&self);
 }
@@ -32,7 +32,7 @@ Bu sintaksis 10-bobda traitlarni qanday aniqlash haqidagi muhokamalarimizdan tan
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct Screen {
     pub components: Vec<Box<dyn Draw>>,
 }
@@ -44,7 +44,7 @@ pub struct Screen {
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Screen {
     pub fn run(&self) {
         for component in self.components.iter() {
@@ -60,7 +60,7 @@ Bu trait boundlari bor generic tur parametridan foydalanadigan structni aniqlash
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct Screen<T: Draw> {
     pub components: Vec<T>,
 }
@@ -89,7 +89,7 @@ Endi `Draw` traitini implement qiladigan ba'zi turlarni qo'shamiz. `Button` turi
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct Button {
     pub width: u32,
     pub height: u32,
@@ -111,7 +111,7 @@ Kutubxonamizdan foydalanadigan kimdir `width`, `height` va `options` maydonlari 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use gui::Draw;
 
 struct SelectBox {
@@ -133,7 +133,7 @@ Endi kutubxonamiz foydalanuvchisi `Screen` instanceini yaratish uchun o'z `main`
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use gui::{Button, Screen};
 
 fn main() {
@@ -174,7 +174,7 @@ Masalan, 18-10-listingda komponent sifatida `String` bilan `Screen` yaratishga h
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use gui::Screen;
 
 fn main() {

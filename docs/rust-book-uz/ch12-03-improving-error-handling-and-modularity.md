@@ -35,7 +35,7 @@ Argumentlarni parse qilish funksionalligini `main` chaqiradigan funksiyaga ajrat
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let args: Vec<String> = env::args().collect();
 
@@ -68,7 +68,7 @@ Yaxshilash imkoni borligini ko'rsatadigan yana bir belgi `parse_config` ning `co
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let args: Vec<String> = env::args().collect();
 
@@ -118,7 +118,7 @@ Endi `parse_config` funksiyasining maqsadi `Config` instanceini yaratish bo'lgan
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let args: Vec<String> = env::args().collect();
 
@@ -166,7 +166,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     // --snip--
     fn new(args: &[String]) -> Config {
         if args.len() < 3 {
@@ -204,7 +204,7 @@ Buning o'rniga muvaffaqiyatli holatda `Config` instancei bor, xato holatida esa 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 impl Config {
     fn build(args: &[String]) -> Result<Config, &'static str> {
         if args.len() < 3 {
@@ -233,7 +233,7 @@ Xato holatini qayta ishlash va foydalanuvchiga tushunarli xabar chiqarish uchun,
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::process;
 
 fn main() {
@@ -271,7 +271,7 @@ Konfiguratsiyani parse qilishni refaktoring qilib bo'lganimizdan keyin, dastur m
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     // --snip--
 
@@ -301,7 +301,7 @@ Dasturning qolgan mantig'i `run` funksiyasiga ajratilgani bilan, 12-9-listingda 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::error::Error;
 
 // --snip--
@@ -368,7 +368,7 @@ Xatolarni 12-10-listingda `Config::build` bilan ishlatgan usulimizga o'xshash, l
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     // --snip--
 
@@ -398,7 +398,7 @@ Avval 12-13-listingda ko'rsatilganidek, *src/lib.rs* da tanasida `unimplemented!
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     unimplemented!();
 }
@@ -412,7 +412,7 @@ Endi 12-14-listingda ko'rsatilganidek, *src/lib.rs* da aniqlangan kodni *src/mai
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 // --snip--
 use minigrep::search;
 

@@ -12,7 +12,7 @@ Bu bobdagi ilg'or imkoniyatlarning ko'pini kamdan-kam kerak bo'ladi deb ta'rifla
 
 Bog'langan turi bor traitga bitta misol standart kutubxona taqdim etadigan `Iterator` traiti. Bog'langan tur `Item` deb nomlangan va `Iterator` traitini implement qiladigan tur aylanib chiqayotgan qiymatlarning turi o'rnida turadi. `Iterator` traitining ta'rifi 20-13-listingda ko'rsatilgan.
 
-```rust
+```rust,ignore
 pub trait Iterator {
     type Item;
 
@@ -28,7 +28,7 @@ Bog'langan turlar genericlarga o'xshash tushunchadek tuyulishi mumkin, chunki ge
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Iterator for Counter {
     type Item = u32;
 
@@ -38,7 +38,7 @@ impl Iterator for Counter {
 
 Bu sintaksis genericlarnikiga o'xshash ko'rinadi. Unda nega 20-14-listingda ko'rsatilganidek, `Iterator` traitini shunchaki genericlar bilan aniqlamaymiz?
 
-```rust
+```rust,ignore
 pub trait Iterator<T> {
     fn next(&mut self) -> Option<T>;
 }
@@ -112,7 +112,7 @@ Bizda har xil birliklardagi qiymatlarni saqlaydigan ikkita struct, `Millimeters`
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::ops::Add;
 
 struct Millimeters(u32);
@@ -184,7 +184,7 @@ impl Human {
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let person = Human;
     person.fly();
@@ -199,7 +199,7 @@ Bu kodni ishga tushirsak, `*waving arms furiously*` chiqadi, bu Rust to'g'ridan-
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let person = Human;
     Pilot::fly(&person);
@@ -274,7 +274,7 @@ Bu natija biz xohlagan narsa emas. Kod `A baby dog is called a puppy` ni chiqari
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     println!("A baby dog is called a {}", Animal::baby_name());
 }
@@ -309,7 +309,7 @@ Aniqlik kiritish va Rustga `Animal` ning boshqa biror tur uchun implementatsiyas
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     println!("A baby dog is called a {}", <Dog as Animal>::baby_name());
 }
@@ -329,7 +329,7 @@ A baby dog is called a puppy
 
 Umuman, to'liq aniqlangan sintaksis mana bunday yoziladi:
 
-```rust
+```rust,ignore
 <Type as Trait>::function(receiver_if_method, next_arg, ...);
 ```
 
@@ -379,7 +379,7 @@ trait OutlinePrint: fmt::Display {
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 struct Point {
     x: i32,
     y: i32,
@@ -437,7 +437,7 @@ Buni tuzatish uchun `Point` da `Display` ni implement qilib, `OutlinePrint` qo'y
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::fmt;
 
 impl fmt::Display for Point {

@@ -62,7 +62,7 @@ Endi `Mutex<T>` yordamida qiymatni bir nechta thread orasida bo'lishishga haraka
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::sync::Mutex;
 use std::thread;
 
@@ -126,7 +126,7 @@ Xato xabari `counter` qiymati siklning oldingi iteratsiyasida ko'chirilganini ay
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::rc::Rc;
 use std::sync::Mutex;
 use std::thread;

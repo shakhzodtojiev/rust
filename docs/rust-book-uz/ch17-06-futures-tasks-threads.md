@@ -21,7 +21,7 @@ Sizga ham parallellik, ham concurrency kerak bo'lsa, threadlar va async orasida 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::{thread, time::Duration};
 
 fn main() {

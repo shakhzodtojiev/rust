@@ -14,7 +14,7 @@ Lifetimelarning asosiy maqsadi osilib qolgan referencelarning oldini olish. Ular
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let r;
 
@@ -61,7 +61,7 @@ Rust kompilyatorida hamma borrowlar yaroqli ekanini aniqlash uchun scopelarni so
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let r;                // ---------+-- 'a
                           //          |
@@ -103,7 +103,7 @@ Ikkita string slicedan uzunrog'ini qaytaradigan funksiya yozamiz. Bu funksiya ik
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let string1 = String::from("abcd");
     let string2 = "xyz";
@@ -123,7 +123,7 @@ E'tibor bering, funksiya stringlarni emas, reference bo'lgan string slicelarni o
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn longest(x: &str, y: &str) -> &str {
     if x.len() > y.len() { x } else { y }
 }
@@ -164,7 +164,7 @@ Lifetime annotatsiyalarining sintaksisi biroz g'ayrioddiy: lifetime parametrlari
 
 Bir nechta misol: lifetime parametri yo'q `i32` ga reference, `'a` nomli lifetime parametri bor `i32` ga reference va lifetimei ham `'a` bo'lgan `i32` ga o'zgaruvchan reference:
 
-```rust
+```rust,ignore
 &i32        // reference
 &'a i32     // lifetimei ochiq ko'rsatilgan reference
 &'a mut i32 // lifetimei ochiq ko'rsatilgan o'zgaruvchan reference
@@ -202,7 +202,7 @@ Aniq lifetimelari har xil bo'lgan referencelarni berib, lifetime annotatsiyalari
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let string1 = String::from("long string is long");
 
@@ -224,7 +224,7 @@ Keyin `result` dagi referencening lifetimei ikki argument lifetimelarining kichi
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let string1 = String::from("long string is long");
     let result;
@@ -285,7 +285,7 @@ Funksiyadan reference qaytarganda, qaytarish turining lifetime parametri paramet
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn longest<'a>(x: &str, y: &str) -> &'a str {
     let result = String::from("really long string");
     result.as_str()
@@ -364,7 +364,7 @@ fn first_word(s: &str) -> &str {
 
 Bu funksiya lifetime annotatsiyalarisiz kompilyatsiya bo'lishining sababi tarixiy: Rustning ilk versiyalarida (1.0 dan oldin) bu kod kompilyatsiya bo'lmasdi, chunki har bir referencega ochiq lifetime kerak edi. O'sha paytda funksiya signaturasi quyidagicha yozilgan bo'lardi:
 
-```rust
+```rust,ignore
 fn first_word<'a>(s: &'a str) -> &'a str {
 ```
 
@@ -388,19 +388,19 @@ Uchinchi qoida shuki, kirish lifetime parametrlari bir nechta bo'lib, bu metod b
 
 O'zimizni kompilyator deb tasavvur qilaylik. 10-25-listingdagi `first_word` funksiyasi signaturasidagi referencelarning lifetimelarini aniqlash uchun shu qoidalarni qo'llaymiz. Signatura referencelar bilan bog'langan hech qanday lifetimesiz boshlanadi:
 
-```rust
+```rust,ignore
 fn first_word(s: &str) -> &str {
 ```
 
 Keyin kompilyator har bir parametr o'z lifetimeini olishini aytadigan birinchi qoidani qo'llaydi. Odatdagidek uni `'a` deb ataymiz, demak, endi signatura quyidagicha:
 
-```rust
+```rust,ignore
 fn first_word<'a>(s: &'a str) -> &str {
 ```
 
 Ikkinchi qoida ham qo'llanadi, chunki kirish lifetimei aynan bitta. Ikkinchi qoidaga ko'ra, bitta kirish parametrining lifetimei chiqish lifetimeiga beriladi, shuning uchun signatura endi quyidagicha:
 
-```rust
+```rust,ignore
 fn first_word<'a>(s: &'a str) -> &'a str {
 ```
 
@@ -408,13 +408,13 @@ Endi bu funksiya signaturasidagi hamma referencelarning lifetimei bor va kompily
 
 Yana bir misolni ko'ramiz, bu safar 10-20-listingda u bilan ishlashni boshlaganimizda lifetime parametrlari bo'lmagan `longest` funksiyasidan foydalanamiz:
 
-```rust
+```rust,ignore
 fn longest(x: &str, y: &str) -> &str {
 ```
 
 Birinchi qoidani qo'llaymiz: har bir parametr o'z lifetimeini oladi. Bu safar bitta emas, ikkita parametrimiz bor, shuning uchun ikkita lifetimeimiz bo'ladi:
 
-```rust
+```rust,ignore
 fn longest<'a, 'b>(x: &'a str, y: &'b str) -> &str {
 ```
 
@@ -432,7 +432,7 @@ Struct maydonlarining lifetime nomlari har doim `impl` kalit so'zidan keyin e'lo
 
 Avval yagona parametri `self` ga reference bo'lgan va hech narsaga reference bo'lmagan `i32` qiymatini qaytaradigan `level` nomli metoddan foydalanamiz:
 
-```rust
+```rust,ignore
 impl<'a> ImportantExcerpt<'a> {
     fn level(&self) -> i32 {
         3
@@ -444,7 +444,7 @@ impl<'a> ImportantExcerpt<'a> {
 
 Uchinchi lifetimeni tushirib qoldirish qoidasi qo'llanadigan misol:
 
-```rust
+```rust,ignore
 impl<'a> ImportantExcerpt<'a> {
     fn announce_and_return_part(&self, announcement: &str) -> &str {
         println!("Attention please: {announcement}");

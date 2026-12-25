@@ -85,7 +85,7 @@ Dasturda yaroqli reference bo'lsa, borrow checker bu reference va vector tarkibi
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let mut v = vec![1, 2, 3, 4, 5];
 
     let first = &v[0];

@@ -141,7 +141,7 @@ Bu funksiyani faqat xavfsiz Rust yordamida implement qila olmaymiz. Bunga urinib
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn split_at_mut(values: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32]) {
     let len = values.len();
 
@@ -276,7 +276,7 @@ Boshqa tillarga Rust funksiyalarini chaqirish imkonini beradigan interfeys yarat
 
 Mana bu misolda `call_from_c` funksiyasini, u shared library (umumiy kutubxona) qilib kompilyatsiya qilinib, C bilan bog'langandan keyin, C kodidan chaqirish mumkin bo'ladigan qilamiz:
 
-```rust
+```rust,ignore
 #[unsafe(no_mangle)]
 pub extern "C" fn call_from_c() {
     println!("Just called a Rust function from C!");

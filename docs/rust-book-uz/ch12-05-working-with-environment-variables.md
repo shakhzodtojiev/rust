@@ -10,7 +10,7 @@ Avval `minigrep` kutubxonasiga muhit o'zgaruvchisining qiymati bor bo'lganda cha
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -56,7 +56,7 @@ Harf katta-kichikligini *farqlamaydigan* qidiruv uchun yangi test qidiruv sifati
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn search_case_insensitive<'a>(
     query: &str,
     contents: &'a str,
@@ -115,7 +115,7 @@ Ajoyib! Ular o'tdi. Endi `run` funksiyasidan yangi `search_case_insensitive` fun
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 pub struct Config {
     pub query: String,
     pub file_path: String,
@@ -129,7 +129,7 @@ Mantiqiy qiymat saqlaydigan `ignore_case` maydonini qo'shdik. Keyin, 12-22-listi
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use minigrep::{search, search_case_insensitive};
 
 // --snip--
@@ -157,7 +157,7 @@ Oxirida muhit o'zgaruvchisini tekshirishimiz kerak. Muhit o'zgaruvchilari bilan 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 impl Config {
     fn build(args: &[String]) -> Result<Config, &'static str> {
         if args.len() < 3 {

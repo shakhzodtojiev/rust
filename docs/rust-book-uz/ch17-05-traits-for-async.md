@@ -34,7 +34,7 @@ Bu `Poll` turi `Option` ga o'xshaydi. Uning qiymati bor bitta varianti, `Ready(T
 
 `await` dan foydalanadigan kodni ko'rganingizda bilingki, Rust uni ichkarida `poll` ni chaqiradigan kodga kompilyatsiya qiladi. Bitta URL uchun sahifa sarlavhasini u tayyor bo'lgach chiqargan 17-4-listingga qaytsangiz, Rust uni taxminan mana bunday (aynan shunday bo'lmasa ham) kodga kompilyatsiya qiladi:
 
-```rust
+```rust,ignore
 match page_title(url).poll() {
     Ready(page_title) => match page_title {
         Some(title) => println!("The title for {url} was {title}"),
@@ -48,7 +48,7 @@ match page_title(url).poll() {
 
 Future hali ham `Pending` bo'lsa, nima qilishimiz kerak? Future nihoyat tayyor bo'lguncha qayta, qayta va yana qayta urinishning biror usuli kerak. Boshqacha aytganda, bizga sikl kerak:
 
-```rust
+```rust,ignore
 let mut page_title_fut = page_title(url);
 loop {
     match page_title_fut.poll() {
@@ -77,7 +77,7 @@ Runtime buni qanday qilishining aniq tafsilotlari bu kitob doirasidan tashqarida
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
         let tx_fut = async move {
             // --snip--
         };
@@ -260,7 +260,7 @@ Shu ta'rifga juda o'xshash narsa oxir-oqibat Rust standart kutubxonasining qismi
 
 Lekin [“Streamlar: ketma-ket keladigan futurelar”][streams] bo'limida ko'rgan misollarimizda na `poll_next` dan, *na* `Stream` dan foydalandik, buning o'rniga `next` va `StreamExt` dan foydalandik. Albatta, o'zimizning `Stream` holat mashinalarimizni qo'lda yozib, to'g'ridan-to'g'ri `poll_next` APIsi bilan *ishlashimiz mumkin edi*, xuddi futurelar bilan ularning `poll` metodi orqali to'g'ridan-to'g'ri *ishlashimiz mumkin bo'lgani* kabi. Lekin `await` dan foydalanish ancha qulayroq va `StreamExt` traiti aynan shunday qilishimiz uchun `next` metodini taqdim etadi:
 
-```rust
+```rust,ignore
 trait StreamExt: Stream {
     async fn next(&mut self) -> Option<Self::Item>
     where
@@ -272,7 +272,7 @@ trait StreamExt: Stream {
 
 > Eslatma: bobda avvalroq ishlatgan haqiqiy ta'rifimiz bundan biroz boshqacha ko'rinadi, chunki u Rustning traitlarda async funksiyalardan foydalanishni hali qo'llab-quvvatlamagan versiyalari bilan ham ishlaydi. Natijada u mana bunday ko'rinadi:
 >
-> ```rust
+> ```rust,ignore
 > fn next(&mut self) -> Next<'_, Self> where Self: Unpin;
 > ```
 >

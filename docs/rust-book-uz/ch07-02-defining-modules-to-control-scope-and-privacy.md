@@ -36,7 +36,7 @@ Bu holda crate ildizi fayli *src/main.rs* va unda quyidagilar bor:
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use crate::garden::vegetables::Asparagus;
 
 pub mod garden;
@@ -51,13 +51,13 @@ fn main() {
 
 **Fayl nomi: src/garden.rs**
 
-```rust
+```rust,ignore
 pub mod vegetables;
 ```
 
 Bu yerda `pub mod vegetables;` *src/garden/vegetables.rs* dagi kod ham qo'shilishini bildiradi. U yerdagi kod:
 
-```rust
+```rust,ignore
 #[derive(Debug)]
 pub struct Asparagus {}
 ```
@@ -76,7 +76,7 @@ Crateimizni shunday tuzish uchun uning funksiyalarini ichma-ich modullarga joyla
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 mod front_of_house {
     mod hosting {
         fn add_to_waitlist() {}

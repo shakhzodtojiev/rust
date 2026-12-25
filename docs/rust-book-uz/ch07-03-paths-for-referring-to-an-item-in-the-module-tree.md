@@ -19,7 +19,7 @@ Crate ildizida aniqlangan yangi `eat_at_restaurant` funksiyasidan `add_to_waitli
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 mod front_of_house {
     mod hosting {
         fn add_to_waitlist() {}
@@ -98,7 +98,7 @@ Rust modul tizimini shunday ishlaydigan qilishni tanlagan, shunda ichki implemen
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 mod front_of_house {
     pub mod hosting {
         fn add_to_waitlist() {}
@@ -153,7 +153,7 @@ Nima bo'ldi? `mod hosting` oldiga `pub` kalit so'zini qo'shish modulni public qi
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {}
@@ -189,7 +189,7 @@ Oshpaz noto'g'ri buyurtmani tuzatib, uni mijozga shaxsan o'zi olib chiqadigan va
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 fn deliver_order() {}
 
 mod back_of_house {
@@ -212,7 +212,7 @@ mod back_of_house {
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 mod back_of_house {
     pub struct Breakfast {
         pub toast: String,
@@ -252,7 +252,7 @@ Buning aksicha, enumni public qilsak, uning hamma variantlari public bo'ladi. 7-
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 mod back_of_house {
     pub enum Appetizer {
         Soup,

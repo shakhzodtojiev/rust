@@ -31,7 +31,7 @@ Boshqacha aytganda, `if let` ni qiymat bitta patternga mos kelganda kodni bajara
 
 `if let` bilan birga `else` ham qo'shishimiz mumkin. `else` bilan keladigan kod bloki `if let` va `else` ga teng kuchli `match` ifodasidagi `_` holatining kod bloki bilan bir xil. 6-4-listingdagi `Coin` enumi ta'rifini eslang, unda `Quarter` varianti `UsState` qiymatini ham saqlagan edi. Uchragan 25 sentlik bo'lmagan hamma tangalarni sanab, shu bilan birga 25 sentliklarning shtatini e'lon qilmoqchi bo'lsak, buni `match` ifodasi bilan quyidagicha qilishimiz mumkin:
 
-```rust
+```rust,ignore
     let mut count = 0;
     match coin {
         Coin::Quarter(state) => println!("State quarter from {state:?}!"),
@@ -41,7 +41,7 @@ Boshqacha aytganda, `if let` ni qiymat bitta patternga mos kelganda kodni bajara
 
 Yoki `if let` va `else` ifodasidan quyidagicha foydalanishimiz mumkin:
 
-```rust
+```rust,ignore
     let mut count = 0;
     if let Coin::Quarter(state) = coin {
         println!("State quarter from {state:?}!");
@@ -54,7 +54,7 @@ Yoki `if let` va `else` ifodasidan quyidagicha foydalanishimiz mumkin:
 
 Keng tarqalgan pattern shunday: qiymat bor bo'lsa, qandaydir hisob-kitob bajarish, aks holda standart qiymatni qaytarish. `UsState` qiymatli tangalar misolimizni davom ettirsak, 25 sentlikdagi shtat qancha eski ekaniga qarab biror kulgili gap aytmoqchi bo'lsak, shtat yoshini tekshiradigan metodni `UsState` ga qo'shishimiz mumkin, mana bunday:
 
-```rust
+```rust,ignore
 impl UsState {
     fn existed_in(&self, year: u16) -> bool {
         match self {
@@ -68,7 +68,7 @@ impl UsState {
 
 Keyin 6-7-listingdagidek, shart tanasida `state` o'zgaruvchisini kiritib, tanga turini `if let` bilan match qilishimiz mumkin.
 
-```rust
+```rust,ignore
 fn describe_state_quarter(coin: Coin) -> Option<String> {
     if let Coin::Quarter(state) = coin {
         if state.existed_in(1900) {
@@ -86,7 +86,7 @@ fn describe_state_quarter(coin: Coin) -> Option<String> {
 
 Bu ishni bajaradi, lekin u ishni `if let` statementining tanasiga surib qo'ydi va bajariladigan ish murakkabroq bo'lsa, yuqori darajadagi tarmoqlar o'zaro qanday bog'langanini kuzatish qiyin bo'lishi mumkin. Ifodalar qiymat hosil qilishidan foydalanib, 6-8-listingdagidek `if let` dan `state` ni hosil qilishimiz yoki erta qaytishimiz ham mumkin. (Shunga o'xshash ishni `match` bilan ham qilsa bo'ladi.)
 
-```rust
+```rust,ignore
 fn describe_state_quarter(coin: Coin) -> Option<String> {
     let state = if let Coin::Quarter(state) = coin {
         state
@@ -110,7 +110,7 @@ Bu keng tarqalgan patternni chiroyliroq ifodalash uchun Rustda `let...else` bor.
 
 6-9-listingda `if let` o'rniga `let...else` ishlatilganda 6-8-listing qanday ko'rinishini ko'rishingiz mumkin.
 
-```rust
+```rust,ignore
 fn describe_state_quarter(coin: Coin) -> Option<String> {
     let Coin::Quarter(state) = coin else {
         return None;

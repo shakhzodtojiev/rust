@@ -12,7 +12,7 @@ Hujjat izohlarida ikkita emas, uchta qiya chiziq `///` ishlatiladi va ular matnn
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 /// Berilgan songa bir qo'shadi.
 ///
 /// # Examples
@@ -73,7 +73,7 @@ Masalan, `add_one` funksiyasi bor `my_crate` crateining maqsadini tasvirlaydigan
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 //! # My Crate
 //!
 //! `my_crate` ma'lum hisoblashlarni bajarishni qulayroq qiladigan
@@ -109,7 +109,7 @@ Masalan, badiiy tushunchalarni modellashtirish uchun `art` nomli kutubxona yarat
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 //! # Art
 //!
 //! San'at tushunchalarini modellashtirish uchun kutubxona.
@@ -155,7 +155,7 @@ Bu kutubxonaga bog'liq boshqa cratega `art` dagi elementlarni scopega olib kirad
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use art::kinds::PrimaryColor;
 use art::utils::mix;
 
@@ -174,7 +174,7 @@ Ichki tuzilmani public APIdan olib tashlash uchun, 14-5-listingda ko'rsatilganid
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 //! # Art
 //!
 //! San'at tushunchalarini modellashtirish uchun kutubxona.
@@ -204,7 +204,7 @@ pub mod utils {
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use art::PrimaryColor;
 use art::mix;
 

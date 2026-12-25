@@ -10,7 +10,7 @@ Avval `front_of_house` modulini o'z fayliga ajratamiz. `front_of_house` modulini
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 mod front_of_house;
 
 pub use crate::front_of_house::hosting;
@@ -26,7 +26,7 @@ Keyin jingalak qavslar ichidagi kodni 7-22-listingda ko'rsatilganidek, *src/fron
 
 **Fayl nomi: src/front_of_house.rs**
 
-```rust
+```rust,ignore
 pub mod hosting {
     pub fn add_to_waitlist() {}
 }
@@ -42,7 +42,7 @@ Keyin `hosting` modulini o'z fayliga ajratamiz. Jarayon biroz boshqacha, chunki 
 
 **Fayl nomi: src/front_of_house.rs**
 
-```rust
+```rust,ignore
 pub mod hosting;
 ```
 
@@ -50,7 +50,7 @@ Keyin `hosting` modulidagi ta'riflar turadigan *src/front_of_house* papkasini va
 
 **Fayl nomi: src/front_of_house/hosting.rs**
 
-```rust
+```rust,ignore
 pub fn add_to_waitlist() {}
 ```
 

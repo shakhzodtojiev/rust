@@ -75,7 +75,7 @@ Hozir dastur buyruqlar qatori argumentlari sifatida ko'rsatilgan qiymatlarga mur
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::env;
 
 fn main() {

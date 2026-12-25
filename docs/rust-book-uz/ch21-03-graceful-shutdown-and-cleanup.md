@@ -14,7 +14,7 @@ Thread poolimizda `Drop` ni implement qilishdan boshlaymiz. Pool drop qilinganda
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 impl Drop for ThreadPool {
     fn drop(&mut self) {
         for worker in &mut self.workers {
@@ -60,7 +60,7 @@ Shunday qilib, `ThreadPool` ning `drop` implementatsiyasini mana bunday yangilas
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Drop for ThreadPool {
     fn drop(&mut self) {
         for worker in self.workers.drain(..) {
@@ -86,7 +86,7 @@ Avval `ThreadPool` ning `drop` implementatsiyasini threadlar tugashini kutishdan
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
 pub struct ThreadPool {
     workers: Vec<Worker>,
     sender: Option<mpsc::Sender<Job>>,
@@ -131,7 +131,7 @@ impl Drop for ThreadPool {
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl Worker {
     fn new(id: usize, receiver: Arc<Mutex<mpsc::Receiver<Job>>>) -> Worker {
         let thread = thread::spawn(move || {
@@ -163,7 +163,7 @@ Bu kodni amalda ko'rish uchun 21-25-listingda ko'rsatilganidek, `main` ni server
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
     let pool = ThreadPool::new(4);
@@ -216,7 +216,7 @@ Ma'lumot uchun to'liq kod mana bunday:
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use hello::ThreadPool;
 use std::{
     fs,
@@ -266,7 +266,7 @@ fn handle_connection(mut stream: TcpStream) {
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::{
     sync::{Arc, Mutex, mpsc},
     thread,

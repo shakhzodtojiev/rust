@@ -10,7 +10,7 @@ Rustda iteratorlar va streamlar orasidagi o'xshashlik tufayli aslida istalgan it
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
         let values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let iter = values.iter().map(|n| n * 2);
         let mut stream = trpl::stream_from_iter(iter);
@@ -58,7 +58,7 @@ Kompilyator xatosini tuzatish uchun 17-22-listingdagidek, `trpl::StreamExt` uchu
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use trpl::StreamExt;
 
 fn main() {

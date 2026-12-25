@@ -58,7 +58,7 @@ Son topish o'yinining birinchi qismi foydalanuvchidan ma'lumot kiritishni so'ray
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::io;
 
 fn main() {
@@ -80,7 +80,7 @@ fn main() {
 
 Bu kodda ma'lumot ko'p, shuning uchun uni qatorma-qator ko'rib chiqamiz. Foydalanuvchi kiritgan ma'lumotni olish va keyin natijani chiqarish uchun `io` kirish/chiqish kutubxonasini scopega olib kirishimiz kerak. `io` kutubxonasi `std` deb nomlanuvchi standart kutubxonadan keladi:
 
-```rust
+```rust,ignore
 use std::io;
 ```
 
@@ -90,7 +90,7 @@ Agar ishlatmoqchi bo'lgan turingiz preludeda bo'lmasa, uni `use` statementi bila
 
 1-bobda ko'rganingizdek, `main` funksiyasi dasturga kirish nuqtasi:
 
-```rust
+```rust,ignore
 fn main() {
 ```
 
@@ -98,7 +98,7 @@ fn main() {
 
 1-bobda yana bilib olganingizdek, `println!` stringni ekranga chiqaradigan makro:
 
-```rust
+```rust,ignore
     println!("Guess the number!");
 
     println!("Please input your guess.");
@@ -112,19 +112,19 @@ Bu kod o'yin nima ekanini aytadigan va foydalanuvchidan ma'lumot kiritishni so'r
 
 Endi foydalanuvchi kiritgan ma'lumotni saqlash uchun *o'zgaruvchi* yaratamiz, mana bunday:
 
-```rust
+```rust,ignore
     let mut guess = String::new();
 ```
 
 Dastur qiziq bo'la boshladi! Shu kichkina qatorda ko'p narsa sodir bo'lyapti. O'zgaruvchini yaratish uchun `let` statementidan foydalanamiz. Yana bir misol:
 
-```rust
+```rust,ignore
 let apples = 5;
 ```
 
 Bu qator `apples` nomli yangi o'zgaruvchi yaratadi va uni `5` qiymatiga bog'laydi. Rustda o'zgaruvchilar standart holatda o'zgarmas (immutable) bo'ladi, ya'ni o'zgaruvchiga qiymat berilgach, u qiymat o'zgarmaydi. Bu tushunchani 3-bobning [“O'zgaruvchilar va o'zgaruvchanlik”][variables-and-mutability] bo'limida batafsil muhokama qilamiz. O'zgaruvchini o'zgaruvchan (mutable) qilish uchun nomi oldiga `mut` qo'shamiz:
 
-```rust
+```rust,ignore
 let apples = 5; // o'zgarmas
 let mut bananas = 5; // o'zgaruvchan
 ```
@@ -141,7 +141,7 @@ Demak, `let mut guess = String::new();` qatori to'liq holda `String` ning yangi,
 
 Eslang, dasturning birinchi qatorida `use std::io;` bilan standart kutubxonaning kirish/chiqish imkoniyatlarini qo'shgan edik. Endi `io` modulidagi `stdin` funksiyasini chaqiramiz, u foydalanuvchi kiritgan ma'lumot bilan ishlash imkonini beradi:
 
-```rust
+```rust,ignore
     io::stdin()
         .read_line(&mut guess)
 ```
@@ -158,13 +158,13 @@ Keyingi `.read_line(&mut guess)` qatori foydalanuvchidan ma'lumot olish uchun st
 
 Hali ham o'sha kod qatori ustida ishlayapmiz. Hozir matnning uchinchi qatorini muhokama qilyapmiz, lekin e'tibor bering, u hali ham bitta mantiqiy kod qatorining qismi. Keyingi qism mana bu metod:
 
-```rust
+```rust,ignore
         .expect("Failed to read line");
 ```
 
 Bu kodni quyidagicha yozish ham mumkin edi:
 
-```rust
+```rust,ignore
 io::stdin().read_line(&mut guess).expect("Failed to read line");
 ```
 
@@ -208,7 +208,7 @@ Ogohlantirishni yo'qotishning to'g'ri yo'li xatoni qayta ishlaydigan kod yozish.
 
 Yopuvchi jingalak qavsni hisobga olmaganda, shu paytgacha yozilgan kodda muhokama qiladigan yana bitta qator qoldi:
 
-```rust
+```rust,ignore
     println!("You guessed: {guess}");
 ```
 
@@ -337,7 +337,7 @@ Endi `rand` yordamida topiladigan sonni hosil qilishni boshlaymiz. Keyingi qadam
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::io;
 
 use rand::prelude::*;
@@ -406,7 +406,7 @@ Endi foydalanuvchi kiritgan ma'lumot va tasodifiy son bor, ularni solishtirishim
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 use std::cmp::Ordering;
 use std::io;
 
@@ -471,7 +471,7 @@ Pirovardida dastur o'qigan `String` ni maxfiy son bilan son sifatida solishtira 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     // --snip--
 
     let mut guess = String::new();
@@ -493,7 +493,7 @@ Pirovardida dastur o'qigan `String` ni maxfiy son bilan son sifatida solishtira 
 
 Qator quyidagicha:
 
-```rust
+```rust,ignore
 let guess: u32 = guess.trim().parse().expect("Please type a number!");
 ```
 
@@ -532,7 +532,7 @@ O'yinning katta qismi endi ishlayapti, lekin foydalanuvchi faqat bitta taxmin qi
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     // --snip--
 
     println!("The secret number is: {secret_number}");
@@ -592,7 +592,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         // --snip--
 
         match guess.cmp(&secret_number) {
@@ -615,7 +615,7 @@ O'yinni yanada yaxshilash uchun foydalanuvchi son bo'lmagan narsa kiritganda das
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
         // --snip--
 
         io::stdin()
@@ -669,7 +669,7 @@ Zo'r! Oxirgi kichik o'zgarish bilan son topish o'yinini tugatamiz. Eslang, dastu
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::cmp::Ordering;
 use std::io;
 

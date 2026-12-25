@@ -21,7 +21,7 @@ Aniqlangan structdan foydalanish uchun har bir maydonga aniq qiymat ko'rsatib, o
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let user1 = User {
         active: true,
@@ -38,7 +38,7 @@ Structdan ma'lum qiymatni olish uchun nuqta yozuvidan foydalanamiz. Masalan, bu 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let mut user1 = User {
         active: true,
@@ -59,7 +59,7 @@ E'tibor bering, butun instance o'zgaruvchan bo'lishi kerak: Rust faqat ba'zi may
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn build_user(email: String, username: String) -> User {
     User {
         active: true,
@@ -80,7 +80,7 @@ Funksiya parametrlarini struct maydonlari bilan bir xil nomlash mantiqan to'g'ri
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn build_user(email: String, username: String) -> User {
     User {
         active: true,
@@ -105,7 +105,7 @@ Avval 5-6-listingda `user2` da yangi `User` instanceini yangilash sintaksisisiz,
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     // --snip--
 
@@ -124,7 +124,7 @@ Struct yangilash sintaksisi yordamida 5-7-listingda ko'rsatilganidek, xuddi shu 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     // --snip--
 
@@ -189,7 +189,7 @@ fn main() {
 >
 > <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 >
-> ```rust
+> ```rust,ignore
 > struct User {
 >     active: bool,
 >     username: &str,

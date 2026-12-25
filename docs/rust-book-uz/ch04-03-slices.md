@@ -10,7 +10,7 @@ Kichik bir dasturlash masalasi: bo'sh joylar bilan ajratilgan so'zlardan iborat 
 
 Slicelar hal qiladigan muammoni tushunish uchun bu funksiyaning signaturasini slicelarsiz qanday yozishimizni ko'rib chiqamiz:
 
-```rust
+```rust,ignore
 fn first_word(s: &String) -> ?
 ```
 
@@ -36,13 +36,13 @@ fn first_word(s: &String) -> usize {
 
 `String` ni elementma-element ko'rib chiqib, qiymat bo'sh joy ekanini tekshirishimiz kerak bo'lgani uchun `as_bytes` metodi yordamida `String` ni baytlar massiviga aylantiramiz.
 
-```rust
+```rust,ignore
     let bytes = s.as_bytes();
 ```
 
 Keyin `iter` metodi yordamida baytlar massivi ustida iterator yaratamiz:
 
-```rust
+```rust,ignore
     for (i, &item) in bytes.iter().enumerate() {
 ```
 
@@ -52,7 +52,7 @@ Iteratorlarni [13-bobda][ch13] batafsilroq muhokama qilamiz. Hozircha shuni bili
 
 `for` sikli ichida bayt literali sintaksisi yordamida bo'sh joyni bildiradigan baytni qidiramiz. Bo'sh joy topsak, uning o'rnini qaytaramiz. Aks holda `s.len()` yordamida string uzunligini qaytaramiz.
 
-```rust
+```rust,ignore
         if item == b' ' {
             return i;
         }
@@ -65,7 +65,7 @@ Endi stringdagi birinchi so'z oxirining indeksini topish usulimiz bor, lekin bir
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let mut s = String::from("hello world");
 
@@ -84,7 +84,7 @@ Bu dastur hech qanday xatosiz kompilyatsiya bo'ladi, `s.clear()` chaqirilgandan 
 
 `word` dagi indeks `s` dagi ma'lumot bilan mos kelmay qolishidan xavotirlanib yurish zerikarli va xatoga moyil! `second_word` funksiyasini yozsak, bu indekslarni boshqarish yanada mo'rtlashadi. Uning signaturasi quyidagicha bo'lishi kerak edi:
 
-```rust
+```rust,ignore
 fn second_word(s: &String) -> (usize, usize) {
 ```
 
@@ -170,7 +170,7 @@ Endi `first_word` ni chaqirsak, asosiy ma'lumotga bog'langan bitta qiymat olamiz
 
 Slice qaytarish `second_word` funksiyasi uchun ham ishlaydi:
 
-```rust
+```rust,ignore
 fn second_word(s: &String) -> &str {
 ```
 
@@ -180,7 +180,7 @@ Endi bizda buzib qo'yish ancha qiyin bo'lgan sodda API bor, chunki kompilyator `
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let mut s = String::from("hello world");
 
@@ -231,13 +231,13 @@ Bu yerda `s` ning turi `&str`: bu binary faylning o'sha aniq joyiga ko'rsatadiga
 
 Literallardan ham, `String` qiymatlaridan ham slice olish mumkinligini bilish bizni `first_word` ning yana bir yaxshilanishiga, ya'ni uning signaturasiga olib keladi:
 
-```rust
+```rust,ignore
 fn first_word(s: &String) -> &str {
 ```
 
 Tajribaliroq Rustacean buning o'rniga 4-9-listingda ko'rsatilgan signaturani yozadi, chunki u bir xil funksiyani `&String` qiymatlari bilan ham, `&str` qiymatlari bilan ham ishlatish imkonini beradi.
 
-```rust
+```rust,ignore
 fn first_word(s: &str) -> &str {
 ```
 
@@ -249,7 +249,7 @@ Funksiyani `String` ga reference o'rniga string slice oladigan qilib aniqlash he
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let my_string = String::from("hello world");
 

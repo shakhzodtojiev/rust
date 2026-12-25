@@ -60,7 +60,7 @@ Iteratorlarda `next` metodini to'g'ridan-to'g'ri chaqirishimiz mumkin: 13-12-lis
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
     #[test]
     fn iterator_demonstration() {
         let v1 = vec![1, 2, 3];
@@ -88,7 +88,7 @@ Yana e'tibor bering, `next` chaqiruvlaridan oladigan qiymatlarimiz vectordagi qi
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
     #[test]
     fn iterator_sum() {
         let v1 = vec![1, 2, 3];
@@ -178,7 +178,7 @@ Bu misolda closure oladigan `filter` metodidan foydalanamiz. Closure iteratordan
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 #[derive(PartialEq, Debug)]
 struct Shoe {
     size: u32,

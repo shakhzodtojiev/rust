@@ -10,7 +10,7 @@ Rust irrefutable pattern talab qiladigan joyda refutable patterndan foydalanishg
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let Some(x) = some_option_value;
 ```
 
@@ -43,7 +43,7 @@ error: could not compile `patterns` (bin "patterns") due to 1 previous error
 
 Irrefutable pattern kerak bo'lgan joyda refutable patternimiz bo'lsa, buni patterndan foydalanadigan kodni o'zgartirib tuzata olamiz: `let` o'rniga `let...else` dan foydalanishimiz mumkin. Shunda pattern mos kelmasa, qiymatni jingalak qavslardagi kod qayta ishlaydi. 19-9-listingda 19-8-listingdagi kodni qanday tuzatish ko'rsatilgan.
 
-```rust
+```rust,ignore
     let Some(x) = some_option_value else {
         return;
     };

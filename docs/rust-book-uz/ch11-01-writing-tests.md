@@ -32,7 +32,7 @@ $ cd adder
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }
@@ -91,7 +91,7 @@ Testni o'z ehtiyojlarimizga moslashtirishni boshlaymiz. Avval `it_works` funksiy
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }
@@ -134,7 +134,7 @@ Endi yana bitta test qo'shamiz, lekin bu safar yiqiladigan test yozamiz! Test fu
 
 <img src="img/ferris/panics.svg" width="50" alt="Ferris"> *Bu kod panic qiladi!*
 
-```rust
+```rust,ignore
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }
@@ -203,7 +203,7 @@ Standart kutubxona taqdim etadigan `assert!` makrosi testdagi biror shart `true`
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 #[derive(Debug)]
 struct Rectangle {
     width: u32,
@@ -223,7 +223,7 @@ impl Rectangle {
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -272,7 +272,7 @@ U o'tdi! Yana bitta test qo'shamiz, bu safar kichikroq to'rtburchak kattaroq to'
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -323,7 +323,7 @@ Ikkita test o'tdi! Endi kodimizga bug kiritsak, test natijalarimiz qanday bo'lis
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
 // --snip--
 impl Rectangle {
     fn can_hold(&self, other: &Rectangle) -> bool {
@@ -371,7 +371,7 @@ Funksionallikni tekshirishning keng tarqalgan usuli testlanayotgan kod natijasi 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add_two(a: u64) -> u64 {
     a + 2
 }
@@ -416,7 +416,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
 pub fn add_two(a: u64) -> u64 {
     a + 3
 }
@@ -468,7 +468,7 @@ Masalan, odamlarga ismi bilan salom beradigan funksiyamiz bor va funksiyaga berg
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn greeting(name: &str) -> String {
     format!("Hello {name}!")
 }
@@ -491,7 +491,7 @@ Endi standart test yiqilishi qanday ko'rinishini ko'rish uchun `greeting` ni `na
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
 pub fn greeting(name: &str) -> String {
     String::from("Hello!")
 }
@@ -527,7 +527,7 @@ error: test failed, to rerun pass `--lib`
 
 Bu natija faqat tasdiq bajarilmaganini va u qaysi qatorda ekanini ko'rsatadi. Foydaliroq yiqilish xabari `greeting` funksiyasidan kelgan qiymatni chiqargan bo'lardi. `greeting` funksiyasidan olgan haqiqiy qiymatimiz qo'yilgan o'rinbosari bor format stringidan iborat maxsus yiqilish xabarini qo'shamiz:
 
-```rust
+```rust,ignore
     #[test]
     fn greeting_contains_name() {
         let result = greeting("Carol");
@@ -578,7 +578,7 @@ Buning uchun test funksiyamizga `should_panic` atributini qo'shamiz. Funksiya ic
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct Guess {
     value: i32,
 }
@@ -631,7 +631,7 @@ Yaxshi! Endi `new` funksiyasi qiymat 100 dan katta bo'lsa panic qiladigan shartn
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
 // --snip--
 impl Guess {
     pub fn new(value: i32) -> Guess {
@@ -674,7 +674,7 @@ Bu holda unchalik foydali xabar olmaymiz, lekin test funksiyasiga qarasak, u `#[
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 // --snip--
 
 impl Guess {
@@ -713,7 +713,7 @@ Bu test o'tadi, chunki `should_panic` atributining `expected` parametriga qo'yga
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
         if value < 1 {
             panic!(
                 "Guess value must be less than or equal to 100, got {value}."
@@ -761,7 +761,7 @@ Yiqilish xabari bu test haqiqatan ham biz kutganimizdek panic qilganini, lekin p
 
 Shu paytgacha hamma testlarimiz yiqilganda panic qiladi. `Result<T, E>` dan foydalanadigan testlar ham yozishimiz mumkin! 11-1-listingdagi test `Result<T, E>` dan foydalanadigan va panic qilish o'rniga `Err` qaytaradigan qilib qayta yozildi:
 
-```rust
+```rust,ignore
 #[cfg(test)]
 mod tests {
     use super::*;

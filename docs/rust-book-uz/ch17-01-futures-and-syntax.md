@@ -62,7 +62,7 @@ E'tibor bering, Rustning `await` kalit so'zi siz await qilayotgan ifodadan oldin
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     let response_text = trpl::get(url).await.text().await;
 ```
 
@@ -106,7 +106,7 @@ Boshlanishiga 17-3-listingda ko'rsatilganidek, bitta sahifaning sarlavhasini ola
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 async fn main() {
     let args: Vec<String> = std::env::args().collect();
     let url = &args[1];
@@ -141,7 +141,7 @@ Bu yerda va bu bobning qolgan qismida `trpl` crateidagi `block_on` funksiyasidan
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let args: Vec<String> = std::env::args().collect();
 
@@ -195,7 +195,7 @@ Endi bu qismlarni birlashtirib, concurrent kodni qanday yozishimiz mumkinligini 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use trpl::{Either, Html};
 
 fn main() {

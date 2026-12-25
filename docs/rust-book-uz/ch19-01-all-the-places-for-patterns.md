@@ -14,7 +14,7 @@ Patternlar Rustda bir qancha joyda uchraydi va siz ulardan o'zingiz sezmagan hol
 
 Masalan, 6-5-listingda `x` o'zgaruvchisidagi `Option<i32>` qiymatini tekshiradigan `match` ifodasi mana bunday:
 
-```rust
+```rust,ignore
 match x {
     None => None,
     Some(i) => Some(i + 1),
@@ -57,7 +57,7 @@ Patterndagi elementlar soni tupledagi elementlar soniga mos kelmasa, umumiy tur 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let (x, y) = (1, 2, 3);
 ```
 

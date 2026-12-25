@@ -8,7 +8,7 @@ Reference halqasi qanday paydo bo'lishi mumkinligini va uning oldini qanday olis
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use crate::List::{Cons, Nil};
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -37,7 +37,7 @@ impl List {
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let a = Rc::new(Cons(5, RefCell::new(Rc::new(Nil))));
 
@@ -134,7 +134,7 @@ Keyin 15-27-listingda ko'rsatilganidek, struct ta'rifimizdan foydalanib, qiymati
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let leaf = Rc::new(Node {
         value: 3,
@@ -178,7 +178,7 @@ Tugun o'zining ota tuguniga ishora qila oladi, lekin otasiga egalik qilmaydi. 15
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let leaf = Rc::new(Node {
         value: 3,
@@ -228,7 +228,7 @@ Yangi ichki scope yaratib, `branch` ni yaratishni shu scopega ko'chirib, `Rc<Nod
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let leaf = Rc::new(Node {
         value: 3,

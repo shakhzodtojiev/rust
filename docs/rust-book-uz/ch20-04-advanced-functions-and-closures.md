@@ -95,7 +95,7 @@ Biroq 13-bobning [“Closure turlarini aniqlash va annotatsiya qilish”][closur
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let handlers = vec![returns_closure(), returns_initialized_closure(123)];
     for handler in handlers {

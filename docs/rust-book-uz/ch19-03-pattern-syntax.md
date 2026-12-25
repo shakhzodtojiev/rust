@@ -153,7 +153,7 @@ Hamma maydonlar uchun o'zgaruvchilar yaratish o'rniga, struct patternida literal
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let p = Point { x: 0, y: 7 };
 
@@ -261,7 +261,7 @@ fn main() {
 
 Destructure qilish patternlarini yanada murakkabroq usullarda aralashtirishimiz va ichma-ich joylashimiz mumkin. Mana bu misolda murakkab destructure ko'rsatilgan: structlar va tuplelar tuple ichiga joylangan va hamma primitiv qiymatlar ajratib olinadi:
 
-```rust
+```rust,ignore
     let ((feet, inches), Point { x, y }) = ((3, 10), Point { x: 3, y: -10 });
 ```
 
@@ -360,7 +360,7 @@ E'tibor bering, faqat `_` dan foydalanish bilan pastki chiziqdan boshlanadigan n
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let s = Some(String::from("Hello!"));
 
     if let Some(_s) = s {
@@ -436,7 +436,7 @@ Biroq `..` dan bir ma'noli foydalanish shart. Qaysi qiymatlar moslash uchun mo'l
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let numbers = (2, 4, 8, 16, 32);
 

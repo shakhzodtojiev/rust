@@ -32,7 +32,7 @@ Birinchidan, e'tibor bering, o'zgaruvchi e'lonidagi va funksiya qaytaradigan qiy
 
 Bu yerdagi funksiya chaqiruviga yaqinroqdan qaraymiz:
 
-```rust
+```rust,ignore
     let s1 = String::from("hello");
 
     let len = calculate_length(&s1);
@@ -59,7 +59,7 @@ Xo'sh, borrow qilgan narsamizni o'zgartirmoqchi bo'lsak nima bo'ladi? 4-6-listin
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let s = String::from("hello");
 
@@ -121,7 +121,7 @@ O'zgaruvchan referencelarning bitta katta cheklovi bor: qiymatga o'zgaruvchan re
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let mut s = String::from("hello");
 
     let r1 = &mut s;
@@ -176,7 +176,7 @@ Rust o'zgaruvchan va o'zgarmas referencelarni birga ishlatish uchun ham shunga o
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
     let mut s = String::from("hello");
 
     let r1 = &s; // muammo yo'q
@@ -241,7 +241,7 @@ Rust kompilyatsiya xatosi bilan bularning oldini qanday olishini ko'rish uchun o
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let reference_to_nothing = dangle();
 }
@@ -292,7 +292,7 @@ for it to be borrowed from
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn dangle() -> &String { // dangle Stringga reference qaytaradi
 
     let s = String::from("hello"); // s yangi String

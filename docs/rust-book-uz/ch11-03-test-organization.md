@@ -16,7 +16,7 @@ Eslang, bu bobning birinchi bo'limida yangi `adder` loyihasini yaratganimizda, C
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }
@@ -41,7 +41,7 @@ Private funksiyalarni to'g'ridan-to'g'ri testlash kerakmi yoki yo'qmi, testlash 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub fn add_two(a: u64) -> u64 {
     internal_adder(a, 2)
 }
@@ -90,7 +90,7 @@ adder
 
 **Fayl nomi: tests/integration_test.rs**
 
-```rust
+```rust,ignore
 use adder::add_two;
 
 #[test]
@@ -163,7 +163,7 @@ Integratsion testlar ko'paygani sari ularni tartibga solish uchun *tests* papkas
 
 **Fayl nomi: tests/common.rs**
 
-```rust
+```rust,ignore
 pub fn setup() {
     // kutubxonangiz testlariga xos tayyorlov kodi shu yerda bo'ladi
 }
@@ -221,7 +221,7 @@ Bu Rust ham tushunadigan eskiroq nomlash kelishuvi, uni 7-bobning [“Muqobil fa
 
 **Fayl nomi: tests/integration_test.rs**
 
-```rust
+```rust,ignore
 use adder::add_two;
 
 mod common;

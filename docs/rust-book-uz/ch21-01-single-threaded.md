@@ -20,7 +20,7 @@ Endi boshlash uchun 21-1-listingdagi kodni *src/main.rs* ga kiriting. Bu kod `12
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::net::TcpListener;
 
 fn main() {
@@ -71,7 +71,7 @@ Brauzerdan so'rovni o'qish funksionalligini implement qilamiz! Avval ulanishni o
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::{
     io::{BufReader, prelude::*},
     net::{TcpListener, TcpStream},
@@ -186,7 +186,7 @@ HTTP/1.1 200 OK\r\n\r\n
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn handle_connection(mut stream: TcpStream) {
     let buf_reader = BufReader::new(&stream);
     let http_request: Vec<_> = buf_reader
@@ -233,7 +233,7 @@ Bu sarlavhasi va biroz matni bor eng kichik HTML5 hujjati. So'rov kelganda buni 
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::{
     fs,
     io::{BufReader, prelude::*},
@@ -276,7 +276,7 @@ Hozir veb-serverimiz klient nima so'raganidan qat'i nazar fayldagi HTMLni qaytar
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 // --snip--
 
 fn handle_connection(mut stream: TcpStream) {
@@ -313,7 +313,7 @@ Endi `else` blokiga 21-7-listingdagi kodni qo'shamiz, u so'ralgan narsa topilmag
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
     // --snip--
     } else {
         let status_line = "HTTP/1.1 404 NOT FOUND";
@@ -358,7 +358,7 @@ Hozircha `if` va `else` bloklarida takrorlanish ko'p: ikkalasi ham fayllarni o'q
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 // --snip--
 
 fn handle_connection(mut stream: TcpStream) {

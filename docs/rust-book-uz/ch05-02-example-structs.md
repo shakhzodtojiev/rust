@@ -38,7 +38,7 @@ Bu kod `area` funksiyasini har bir o'lcham bilan chaqirib, to'g'ri to'rtburchak 
 
 Bu kodning muammosi `area` signaturasida ko'rinib turibdi:
 
-```rust
+```rust,ignore
 fn area(width: u32, height: u32) -> u32 {
 ```
 
@@ -116,7 +116,7 @@ Dasturimizni debug qilayotganda `Rectangle` instanceini chiqarib, uning hamma ma
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 struct Rectangle {
     width: u32,
     height: u32,

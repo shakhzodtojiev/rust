@@ -8,7 +8,7 @@ Sekin qayta ishlanadigan so'rov hozirgi server implementatsiyamizga yuborilgan b
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use std::{
     fs,
     io::{BufReader, prelude::*},
@@ -68,7 +68,7 @@ Avval kodimiz har bir ulanish uchun yangi thread yaratganida qanday ko'rinishini
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
 
@@ -98,7 +98,7 @@ Thread poolimiz o'xshash, tanish usulda ishlashini xohlaymiz, shunda threadlarda
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
     let pool = ThreadPool::new(4);
@@ -140,7 +140,7 @@ Ichida mana bu kod bor *src/lib.rs* faylini yarating, bu hozircha bizda bo'lishi
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct ThreadPool;
 ```
 
@@ -148,7 +148,7 @@ Keyin *src/main.rs* ning boshiga mana bu kodni qo'shib, kutubxona crateidan `Thr
 
 **Fayl nomi: src/main.rs**
 
-```rust
+```rust,ignore
 use hello::ThreadPool;
 ```
 
@@ -171,7 +171,7 @@ Bu xato keyin `ThreadPool` uchun `new` nomli bog'langan funksiya yaratishimiz ke
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 pub struct ThreadPool;
 
 impl ThreadPool {
@@ -202,7 +202,7 @@ Endi xato `ThreadPool` da `execute` metodi bo'lmagani uchun yuz beradi. [“Chek
 
 `ThreadPool` da `execute` metodini parametr sifatida closure oladigan qilib aniqlaymiz. 13-bobning [“Ushlangan qiymatlarni closuredan tashqariga ko'chirish”][moving-out-of-closures] bo'limidan eslang, closurelarni uch xil trait bilan parametr sifatida qabul qila olamiz: `Fn`, `FnMut` va `FnOnce`. Bu yerda qaysi turdagi closuredan foydalanishni hal qilishimiz kerak. Oxirida standart kutubxonadagi `thread::spawn` implementatsiyasiga o'xshash narsa qilishimizni bilamiz, shuning uchun `thread::spawn` signaturasi o'z parametriga qanday boundlar qo'yishiga qarashimiz mumkin. Hujjatlar bizga mana buni ko'rsatadi:
 
-```rust
+```rust,ignore
 pub fn spawn<F, T>(f: F) -> JoinHandle<T>
     where
         F: FnOnce() -> T,
@@ -216,7 +216,7 @@ Bu yerda bizni `F` tur parametri qiziqtiradi; `T` tur parametri qaytariladigan q
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl ThreadPool {
     // --snip--
     pub fn execute<F>(&self, f: F)
@@ -249,7 +249,7 @@ O'ylab ko'ring: closure o'rniga future bajarmoqchi bo'lganimizda, bu yerda nima 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 impl ThreadPool {
     /// Yangi ThreadPool yaratadi.
     ///
@@ -274,7 +274,7 @@ Hujjat izohlari bilan `ThreadPool` imizga biroz hujjat ham qo'shdik. E'tibor ber
 
 Bu yerda qilganimizdek `assert!` makrosini qo'shish o'rniga, `new` ni `build` ga o'zgartirib, 12-9-listingdagi I/O loyihasida `Config::build` bilan qilganimiz kabi `Result` qaytarishimiz mumkin edi. Lekin bu holda hech qanday threadsiz thread pool yaratishga urinish tuzatib bo'lmaydigan xato bo'lishi kerak deb qaror qildik. Kuchingizni sinab ko'rmoqchi bo'lsangiz, `new` funksiyasi bilan taqqoslash uchun mana bu signaturali `build` nomli funksiyani yozib ko'ring:
 
-```rust
+```rust,ignore
 pub fn build(size: usize) -> Result<ThreadPool, PoolCreationError> {
 ```
 
@@ -282,7 +282,7 @@ pub fn build(size: usize) -> Result<ThreadPool, PoolCreationError> {
 
 Poolda saqlanadigan threadlar soni yaroqli ekanini bilishning yo'li borligi uchun, endi shu threadlarni yaratib, structni qaytarishdan oldin ularni `ThreadPool` structida saqlay olamiz. Lekin threadni qanday “saqlaymiz”? `thread::spawn` signaturasiga yana bir marta qaraymiz:
 
-```rust
+```rust,ignore
 pub fn spawn<F, T>(f: F) -> JoinHandle<T>
     where
         F: FnOnce() -> T,
@@ -298,7 +298,7 @@ pub fn spawn<F, T>(f: F) -> JoinHandle<T>
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
 use std::thread;
 
 pub struct ThreadPool {
@@ -353,7 +353,7 @@ Tayyormisiz? Mana 21-15-listing, unda yuqoridagi o'zgartirishlarni kiritishning 
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::thread;
 
 pub struct ThreadPool {
@@ -418,7 +418,7 @@ Avval 21-16-listingda ko'rsatilganidek, `ThreadPool::new` da kanal yaratib, uzat
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::{sync::mpsc, thread};
 
 pub struct ThreadPool {
@@ -457,7 +457,7 @@ Thread pool kanalni yaratganda har bir `Worker` ga kanalning qabul qiluvchisini 
 
 <img src="img/ferris/does-not-compile.svg" width="50" alt="Ferris"> *Bu kod kompilyatsiya bo'lmaydi!*
 
-```rust
+```rust,ignore
 impl ThreadPool {
     // --snip--
     pub fn new(size: usize) -> ThreadPool {
@@ -527,7 +527,7 @@ Bundan tashqari, kanal navbatidan ishni olish `receiver` ni o'zgartirishni talab
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 use std::{
     sync::{Arc, Mutex, mpsc},
     thread,
@@ -576,7 +576,7 @@ Nihoyat, `ThreadPool` da `execute` metodini implement qilamiz. `Job` ni ham stru
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 // --snip--
 
 type Job = Box<dyn FnOnce() + Send + 'static>;
@@ -605,7 +605,7 @@ Lekin hali to'liq tugatmadik! `Worker` da `thread::spawn` ga berilayotgan closur
 
 **Fayl nomi: src/lib.rs**
 
-```rust
+```rust,ignore
 // --snip--
 
 impl Worker {
@@ -685,7 +685,7 @@ Shu yerda to'xtab, bajariladigan ish uchun closure o'rniga futurelardan foydalan
 
 <img src="img/ferris/not-desired-behavior.svg" width="50" alt="Ferris"> *Bu kod kutilgan natijani bermaydi.*
 
-```rust
+```rust,ignore
 // --snip--
 
 impl Worker {
